@@ -456,6 +456,111 @@ function laneX(i, y, g){ // 원근감: 위로 갈수록 좁아짐
   const k=(y-g.top)/(g.hit-g.top), w=g.tw+(g.bw-g.tw)*k;
   return g.cxm - w/2 + w*i/4;
 }
+if(!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){ this.rect(x,y,w,h); };
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+function wob(i,tnow,f=45,d=7){ const a=(tnow-pressed[i])/1000; return (a<0||a>1.2||RM.matches)?0:Math.exp(-a*d)*Math.sin(a*f); }
+function kick(i,tnow){ const a=(tnow-pressed[i])/1000; return (a<0||a>.4)?0:Math.exp(-a*14); }
+function lbl(text,x,y,c){
+  cx.font='800 13px "Gothic A1",sans-serif'; cx.textAlign='center';
+  const w=cx.measureText(text).width+14;
+  cx.fillStyle='#0b0a14cc'; cx.beginPath(); cx.roundRect(x-w/2,y-12,w,19,9); cx.fill();
+  cx.fillStyle=c; cx.fillText(text,x,y+2);
+}
+function drum(x,y,rx,h,shell,head,ring,glow,jit){
+  // 원통형 북: 몸통, 아래 테, 윗면
+  const ry=rx*.32; y+=jit;
+  const gr=cx.createLinearGradient(x-rx,0,x+rx,0); gr.addColorStop(0,shell[0]); gr.addColorStop(.45,shell[1]); gr.addColorStop(1,shell[0]);
+  cx.fillStyle=gr; cx.beginPath(); cx.moveTo(x-rx,y); cx.lineTo(x-rx,y+h); cx.ellipse(x,y+h,rx,ry,0,Math.PI,0,true); cx.lineTo(x+rx,y); cx.closePath(); cx.fill();
+  cx.strokeStyle=ring; cx.lineWidth=2.5; cx.beginPath(); cx.ellipse(x,y+h,rx,ry,0,0,Math.PI); cx.stroke();
+  cx.strokeStyle='#ffffff30'; cx.lineWidth=1.5; for(let k=1;k<5;k++){ const lx=x-rx+rx*2*k/5; cx.beginPath(); cx.moveTo(lx,y+ry*Math.sqrt(1-((lx-x)/rx)**2)); cx.lineTo(lx,y+h+ry*Math.sqrt(1-((lx-x)/rx)**2)); cx.stroke(); }
+  cx.fillStyle=head; cx.beginPath(); cx.ellipse(x,y,rx,ry,0,0,7); cx.fill();
+  if(glow>0){ cx.fillStyle=`rgba(255,255,255,${glow*.7})`; cx.fill(); }
+  cx.strokeStyle=ring; cx.lineWidth=3; cx.stroke();
+}
+function drawKit(g,lw,tnow){
+  const top=g.hit+16, bot=H, area=bot-top, yb=top+area*.42, s=Math.min(lw*.42,area*.36,46);
+  const xs=[0,1,2,3].map(i=>laneX(i,yb,g)+(laneX(i+1,yb,g)-laneX(i,yb,g))/2);
+  // 바닥 그림자
+  cx.fillStyle='#00000055'; cx.beginPath(); cx.ellipse(W/2,bot-10,Math.min(W*.48,260),16,0,0,7); cx.fill();
+  // 하이햇
+  { const i=0, x=xs[0], w=wob(i,tnow), k=kick(i,tnow), c=LANES[i].color;
+    cx.strokeStyle='#8d8aa8'; cx.lineWidth=3; cx.beginPath(); cx.moveTo(x,yb-s*.25); cx.lineTo(x,bot-14); cx.stroke();
+    cx.lineWidth=2; cx.beginPath(); cx.moveTo(x,bot-30); cx.lineTo(x-s*.5,bot-10); cx.moveTo(x,bot-30); cx.lineTo(x+s*.5,bot-10); cx.stroke();
+    const cym=(y,tilt,glow)=>{ cx.save(); cx.translate(x,y); cx.rotate(tilt);
+      const gr=cx.createRadialGradient(0,0,2,0,0,s*1.05); gr.addColorStop(0,'#f6dc8a'); gr.addColorStop(.6,'#c99a3c'); gr.addColorStop(1,'#8a6420');
+      cx.fillStyle=gr; cx.beginPath(); cx.ellipse(0,0,s*1.05,s*.2,0,0,7); cx.fill();
+      cx.strokeStyle='#ffffff40'; cx.lineWidth=1; cx.beginPath(); cx.ellipse(0,0,s*.6,s*.11,0,0,7); cx.stroke();
+      if(glow>0){ cx.shadowColor=c; cx.shadowBlur=20*glow; cx.strokeStyle=c; cx.lineWidth=2; cx.beginPath(); cx.ellipse(0,0,s*1.05,s*.2,0,0,7); cx.stroke(); cx.shadowBlur=0; }
+      cx.fillStyle='#5c4420'; cx.beginPath(); cx.ellipse(0,-1,s*.12,s*.05,0,0,7); cx.fill(); cx.restore(); };
+    cym(yb, 0, 0);
+    cym(yb-s*.3+k*s*.18, w*.22, k);
+    lbl(LANES[i].name, x, bot-22, c); }
+  // 스네어
+  { const i=1, x=xs[1], w=wob(i,tnow,60,9), k=kick(i,tnow), c=LANES[i].color;
+    cx.strokeStyle='#8d8aa8'; cx.lineWidth=2; cx.beginPath(); cx.moveTo(x,yb+s*.5); cx.lineTo(x,bot-28); cx.lineTo(x-s*.55,bot-10); cx.moveTo(x,bot-28); cx.lineTo(x+s*.55,bot-10); cx.stroke();
+    drum(x,yb-s*.05,s*.95,s*.42,['#9a98ad','#e8e6f2'],'#f1ece0',c,k,w*3);
+    lbl(LANES[i].name, x, bot-22, c); }
+  // 탐
+  { const i=2, x=xs[2], w=wob(i,tnow,38,6), k=kick(i,tnow), c=LANES[i].color;
+    cx.strokeStyle='#8d8aa8'; cx.lineWidth=3; cx.beginPath(); cx.moveTo(x,yb+s*.7); cx.lineTo(x,bot-28); cx.lineTo(x-s*.5,bot-10); cx.moveTo(x,bot-28); cx.lineTo(x+s*.5,bot-10); cx.stroke();
+    drum(x,yb-s*.2,s*.85,s*.75,['#4b2f86','#9b74e8'],'#ece6f6',c,k,w*4);
+    lbl(LANES[i].name, x, bot-22, c); }
+  // 킥 (앞면이 보이는 큰북)
+  { const i=3, x=xs[3], w=wob(i,tnow,30,6), k=kick(i,tnow), c=LANES[i].color;
+    const R=Math.min(s*1.0, (laneX(4,yb,g)-laneX(3,yb,g))*.4), y=yb+s*.15, sc=1+k*.07;
+    cx.save(); cx.translate(x,y); cx.scale(sc,sc);
+    cx.fillStyle='#2a1a12'; cx.beginPath(); cx.arc(0,0,R,0,7); cx.fill();
+    const gr=cx.createRadialGradient(-R*.3,-R*.3,R*.1,0,0,R); gr.addColorStop(0,'#ffb08a'); gr.addColorStop(.5,'#ff6b2c'); gr.addColorStop(1,'#a83a10');
+    cx.fillStyle=gr; cx.beginPath(); cx.arc(0,0,R*.86,0,7); cx.fill();
+    cx.fillStyle='#1a0f0a'; cx.beginPath(); cx.arc(0,0,R*.36,0,7); cx.fill();
+    cx.strokeStyle='#ffd2bd'; cx.lineWidth=2; cx.beginPath(); cx.arc(0,0,R*.6,0,7); cx.stroke();
+    cx.strokeStyle='#d9d6e6'; cx.lineWidth=3; cx.beginPath(); cx.arc(0,0,R,0,7); cx.stroke();
+    for(let q=0;q<8;q++){ const an=q*Math.PI/4; cx.fillStyle='#d9d6e6'; cx.beginPath(); cx.arc(Math.cos(an)*R,Math.sin(an)*R,2.6,0,7); cx.fill(); }
+    if(k>0){ cx.fillStyle=`rgba(255,255,255,${k*.35})`; cx.beginPath(); cx.arc(0,0,R*.86,0,7); cx.fill(); }
+    cx.restore();
+    // 페달 비터
+    const ang=-0.9+k*0.9, px=x, py=Math.min(bot-8,y+R*1.05);
+    cx.strokeStyle='#bdbad0'; cx.lineWidth=3; cx.beginPath(); cx.moveTo(px,py); cx.lineTo(px+Math.sin(ang)*R*.55,py-Math.cos(ang)*R*.55); cx.stroke();
+    cx.fillStyle='#f4f1ff'; cx.beginPath(); cx.arc(px+Math.sin(ang)*R*.55,py-Math.cos(ang)*R*.55,5,0,7); cx.fill();
+    lbl(LANES[i].name, x, bot-22, c); }
+}
+const STR=[{w:1,c:'#e8e6f2'},{w:1.3,c:'#e8e6f2'},{w:1.7,c:'#e8e6f2'},{w:2.2,c:'#d9b25a'},{w:2.7,c:'#d9b25a'},{w:3.2,c:'#d9b25a'}];
+function drawGuitar(g,lw,tnow){
+  const top=g.hit+20, bot=H, nh=Math.min(110,(bot-top)*.62), ny=top+8;
+  const cy=ny+nh/2, nEnd=W*.66;
+  // 몸통: 오른쪽, 화면 밖으로 이어짐
+  const bx=W*.98, bry=Math.min(nh*1.25,(bot-top)*.95,cy-g.hit+14), brx=W*.36;
+  const bg=cx.createRadialGradient(bx-brx*.4,cy-bry*.4,10,bx,cy,brx*1.2); bg.addColorStop(0,'#f2c27a'); bg.addColorStop(.6,'#c98a3e'); bg.addColorStop(1,'#7a4a1c');
+  cx.fillStyle=bg; cx.beginPath(); cx.ellipse(bx,cy,brx,bry,0,0,7); cx.fill();
+  cx.strokeStyle='#3a2414'; cx.lineWidth=5; cx.stroke();
+  // 사운드홀
+  const hx=W*.80, hr=Math.min(nh*.36,40);
+  cx.strokeStyle='#5a3a1a'; cx.lineWidth=6; cx.beginPath(); cx.arc(hx,cy,hr+8,0,7); cx.stroke();
+  cx.strokeStyle='#e9dcc0'; cx.lineWidth=1.5; cx.beginPath(); cx.arc(hx,cy,hr+3,0,7); cx.stroke();
+  cx.fillStyle='#1a0f0a'; cx.beginPath(); cx.arc(hx,cy,hr,0,7); cx.fill();
+  // 브리지
+  cx.fillStyle='#2a1a10'; cx.fillRect(W*.93,cy-nh*.42,10,nh*.84);
+  // 넥(지판)
+  const ng=cx.createLinearGradient(0,ny,0,ny+nh); ng.addColorStop(0,'#3b2416'); ng.addColorStop(.5,'#5a3822'); ng.addColorStop(1,'#2e1c10');
+  cx.fillStyle=ng; cx.beginPath(); cx.roundRect(-10,ny,nEnd+10,nh,6); cx.fill();
+  // 프렛과 점
+  for(let i=0;i<=4;i++){ const fx=laneX(i,cy,g); if(fx>nEnd-4) continue; cx.fillStyle='#c9c6d8'; cx.fillRect(fx-1.5,ny,3,nh); }
+  for(let i=0;i<4;i++){ const fx=(laneX(i,cy,g)+laneX(i+1,cy,g))/2; if(fx>nEnd-10) continue; cx.fillStyle='#e9dcc0'; cx.beginPath(); cx.arc(fx,cy,4,0,7); cx.fill(); }
+  // 누른 칸 강조
+  for(let i=0;i<4;i++){ const a=(tnow-pressed[i])/1000; if(a<.35 || held[i]){ const x0=laneX(i,ny,g), x1=laneX(i+1,ny,g), al=held[i]?.35:(1-a/.35)*.45;
+    cx.fillStyle=LANES[i].color+Math.round(al*255).toString(16).padStart(2,'0'); cx.fillRect(x0,ny,x1-x0,nh); } }
+  // 줄: 가장 최근에 친 시간 기준으로 떨림
+  let last=-1e9; for(let i=0;i<4;i++) if(pressed[i]>last) last=pressed[i];
+  const a=(tnow-last)/1000, amp=(a<0||a>1.5||RM.matches)?0:Math.exp(-a*4)*5;
+  STR.forEach((st,k)=>{
+    const y=ny+nh*(k+.7)/(STR.length+.4);
+    cx.strokeStyle=st.c; cx.lineWidth=st.w; cx.beginPath();
+    for(let x=-10;x<=W*.93;x+=8){ const yy=y+amp*Math.sin(x*.045+k)*Math.sin(tnow*.06+k*1.7)*(1+k*.15); x===-10?cx.moveTo(x,yy):cx.lineTo(x,yy); }
+    cx.stroke();
+  });
+  // 코드 이름
+  for(let i=0;i<4;i++){ const x=(laneX(i,ny+nh,g)+laneX(i+1,ny+nh,g))/2; lbl(LANES[i].name, x, Math.min(bot-14, ny+nh+20), LANES[i].color); }
+}
 function draw(t){
   const g=geo();
   const bg=cx.createLinearGradient(0,0,0,H); bg.addColorStop(0,'#2a1458'); bg.addColorStop(.5,'#120d26'); bg.addColorStop(1,'#07060d');
@@ -493,18 +598,14 @@ function draw(t){
   // 판정선
   cx.strokeStyle='#ffffffcc'; cx.lineWidth=3; cx.shadowColor='#fff'; cx.shadowBlur=12;
   cx.beginPath(); cx.moveTo(laneX(0,g.hit,g),g.hit); cx.lineTo(laneX(4,g.hit,g),g.hit); cx.stroke(); cx.shadowBlur=0;
-  // 패드
-  const lw=(laneX(1,g.hit,g)-laneX(0,g.hit,g));
+  // 판정선 표적 + 아래 악기
+  const lw=(laneX(1,g.hit,g)-laneX(0,g.hit,g)), tnow=performance.now();
+  if(mode==='guitar') drawGuitar(g,lw,tnow); else drawKit(g,lw,tnow);
   for(let i=0;i<4;i++){
-    const x=laneX(i,g.hit,g)+lw/2, r=Math.min(lw*.38,40);
-    const down=performance.now()-pressed[i]<110;
-    cx.fillStyle='#1c1830'; cx.beginPath(); cx.ellipse(x,g.hit,r+6,(r+6)*.55,0,0,7); cx.fill();
-    cx.strokeStyle=LANES[i].color; cx.lineWidth=down?6:3; cx.shadowColor=LANES[i].color; cx.shadowBlur=down?24:8;
-    cx.beginPath(); cx.ellipse(x,g.hit,r,r*.55,0,0,7); cx.stroke(); cx.shadowBlur=0;
-    if(down){cx.fillStyle=LANES[i].color+'66'; cx.fill();}
-    cx.fillStyle='#f4f1ffcc'; cx.font='700 14px "Gothic A1",sans-serif'; cx.textAlign='center';
-    cx.font=mode==='guitar'?'800 18px "Gothic A1",sans-serif':cx.font; cx.fillText(LANES[i].name, x, g.hit+r*.55+30);
-    if(matchMedia('(hover:hover)').matches){cx.fillStyle='#a29fbf'; cx.font='12px "Gothic A1",sans-serif'; cx.fillText(LANES[i].key.toUpperCase(), x, g.hit+r*.55+48);}
+    const x=laneX(i,g.hit,g)+lw/2, r=Math.min(lw*.36,38), down=tnow-pressed[i]<110, c=LANES[i].color;
+    cx.strokeStyle=c; cx.lineWidth=down?5:2.5; cx.shadowColor=c; cx.shadowBlur=down?22:6;
+    cx.beginPath(); cx.ellipse(x,g.hit,r,r*.45,0,0,7); cx.stroke(); cx.shadowBlur=0;
+    if(down){ cx.fillStyle=c+'55'; cx.fill(); }
   }
   // 노트
   if(st){
