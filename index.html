@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="그루브 레인">
-<meta name="claude:search" content="모바일 세로 화면용 드럼 연습 리듬게임입니다. 드럼 모드는 하이햇, 스네어, 탐, 킥, 기타 모드는 C, Am, F, G 코드 레인으로 노트가 떨어지고, 기타에는 길게 누르는 노트가 있습니다. 속도 조절, 메트로놈, 구간 반복을 지원하고, 판정선에서 패드를 터치하거나 D F J K 키를 눌러 칩니다. 작은 별, 환희의 송가, 징글벨, 아리랑, 캉캉, 터키 행진곡 등 저작권이 끝난 명곡 15곡과 드럼, 기타 기본기 레슨을 단계별로 멜로디 반주와 함께 연습하고, 타이밍 보정 기능과 Perfect, Good, Miss 판정과 점수, 콤보, 빠름과 느림 표시가 있고 어두운 무대 조명 분위기입니다. 노트 낙하형 리듬게임, 드럼 연습 앱과 비슷합니다.">
+<meta name="claude:search" content="모바일 세로 화면용 드럼과 기타 연습 리듬게임입니다. 드럼 모드는 크래시, 하이햇, 스네어, 탐, 킥 다섯 줄, 기타 모드는 곡마다 코드 네 줄로 노트가 떨어지고, 기타에는 길게 누르는 노트와 다운 업 스트럼 방향, 코드 운지 그림이 있습니다. 녹음한 악기 소리와 밴드 반주, 관객 함성, 속도 조절, 메트로놈, 구간 반복, 틀린 마디 연습, 내 연주 다시 보기를 지원합니다. 작은 별, 환희의 송가, 징글벨, 아리랑, 캉캉, 터키 행진곡 등 저작권이 끝난 명곡 30곡과 드럼, 기타 기본기 레슨을 단계별로 멜로디 반주와 함께 연습하고, 타이밍 보정 기능과 Perfect, Good, Miss 판정과 점수, 콤보, 빠름과 느림 표시가 있고 어두운 무대 조명 분위기입니다. 노트 낙하형 리듬게임, 드럼 연습 앱과 비슷합니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gothic+A1:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -78,6 +78,8 @@ h2{margin:0;font:36px/1.05 "Black Han Sans",sans-serif}
 .go.ghost{background:transparent;color:var(--ink);border:1px solid #ffffff40;box-shadow:none;font:700 16px "Gothic A1";min-height:48px}
 button:focus-visible{outline:3px solid #3fe0d0;outline-offset:3px}
 .panel{width:min(340px,100%);display:grid;gap:12px;padding:14px;border-radius:16px;background:#ffffff0d;text-align:start}
+#rotate{display:none}
+@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){#rotate{display:grid;place-items:center;position:fixed;inset:0;z-index:99;background:#0b0a14ee;color:#f4f1ff;font:22px "Black Han Sans",sans-serif}}
 .panel label[hidden]{display:none}.panel label{display:flex;justify-content:space-between;align-items:center;gap:10px;font:700 15px "Gothic A1"}
 .panel .col{flex-direction:column;align-items:stretch;gap:6px}#song{width:100%}
 .songdesc{margin:-6px 0 0;font-size:13px;color:var(--dim)}
@@ -111,6 +113,7 @@ select{font:16px "Gothic A1";min-height:44px;padding:0 10px;border-radius:10px;b
 </style>
 </head>
 <body>
+<div id="rotate" aria-hidden="true">휴대폰을 세로로 돌려 주세요</div>
 <canvas id="game"></canvas>
 <div id="hud" hidden>
   <div><b id="score">0</b><small id="combo">콤보 0</small><small id="loopInfo"></small></div>
@@ -146,7 +149,7 @@ select{font:16px "Gothic A1";min-height:44px;padding:0 10px;border-radius:10px;b
     <button id="mGuitar" role="tab" aria-selected="false">기타</button>
   </div>
   <div class="row" role="tablist" aria-label="연습 종류">
-    <button class="sp" id="tSongs" role="tab" aria-pressed="true">연습곡 15</button>
+    <button class="sp" id="tSongs" role="tab" aria-pressed="true">연습곡 30</button>
     <button class="sp" id="tLessons" role="tab" aria-pressed="false">기본기 레슨</button>
   </div>
   <div class="list" id="list"></div>
