@@ -50,6 +50,11 @@ html,body{overscroll-behavior:none}
 .gsec b{font:22px/1 "Black Han Sans",sans-serif;color:var(--gc)}
 .gsec span{font-size:13px;color:var(--dim)}
 .gsec i{font-style:normal;margin-left:auto;font:700 12px "Gothic A1";color:var(--gc)}
+.spd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+.spd button{min-height:56px;border-radius:14px;border:1px solid #ffffff30;background:#ffffff0a;color:var(--ink);font:800 15px/1.2 "Gothic A1";display:grid;place-content:center;gap:2px}
+.spd button small{font:700 13px "Gothic A1";color:#f5e663;letter-spacing:1px}
+.spd button[aria-pressed=true]{background:var(--ink);color:#140f2a;border-color:transparent}
+.spd button[aria-pressed=true] small{color:#b8860b}
 .card{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;border:2px solid transparent;background:#ffffff0d;color:var(--ink);text-align:start;font:inherit}
 .card[aria-current=true]{border-color:var(--acc);background:#ff6b2c1a}
 .card .lv{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:20px "Black Han Sans",sans-serif;color:#140f2a}
@@ -191,7 +196,9 @@ select{font:16px "Gothic A1";min-height:44px;padding:0 10px;border-radius:10px;b
   <p class="lesson-text" id="lText"></p>
   <div id="lChords" style="display:flex;justify-content:center"></div>
   <div id="lGrid" style="width:100%"></div>
-  <p class="help">통과 기준: 정확도 80% 이상. 속도와 메트로놈은 연습 설정을 따라요.</p>
+  <p class="help" id="lHow"></p>
+  <div class="spd" id="lSpeed" role="group" aria-label="연습 속도"></div>
+  <button class="go ghost" id="lDemo">시범 연주 먼저 보고 듣기</button>
   <button class="go" id="lStart">연습 시작</button>
   <button class="go ghost" id="lBack">목록으로</button>
 </div></section>
@@ -233,6 +240,7 @@ select{font:16px "Gothic A1";min-height:44px;padding:0 10px;border-radius:10px;b
   <div id="barMap"></div>
   <button class="go" id="weakBtn" hidden></button>
   <button class="go ghost" id="replayBtn" hidden>내 연주 다시 보기</button>
+  <button class="go" id="nextSpd" hidden></button>
   <button class="go" id="again">다시 하기</button>
   <button class="go ghost" id="home2">처음 화면</button>
 </section>
@@ -293,10 +301,15 @@ for(const k in LESSONS) for(const L of LESSONS[k]){ L.rep=Math.max(L.rep,Math.ce
 function lessonChart(m,i){
   const L=LESSONS[m][i], lanes=m==='drum'?['kick','snare','hihat','tom','crash']:['C','Am','F','G'];
   const notes=[];
-  for(let r=0;r<L.rep;r++) L.pat.forEach((bar,k)=>bar.forEach(([b,l,d,f])=>notes.push([(r*L.pat.length+k)*L.beatsPerBar+b, lanes.indexOf(l), d||0, f??(m==='guitar'&&!d&&b%1===.5?'u':'')])));
+  // 쌓아 가기: 손발을 함께 쓰는 한 마디 리듬은 처음 4마디를 뼈대(킥·스네어)만 치고, 그다음 전체를 쳐요
+  const flat=L.pat.flat(), build = m==='drum' && i>=2 && L.pat.length===1 && flat.some(([,l])=>l==='hihat') && flat.some(([,l])=>l==='kick'||l==='snare') ? 4 : 0;
+  for(let r=0;r<L.rep;r++) L.pat.forEach((bar,k)=>bar.forEach(([b,l,d,f])=>{ const bi=r*L.pat.length+k;
+    if(bi<build && l!=='kick' && l!=='snare') return;
+    notes.push([bi*L.beatsPerBar+b, lanes.indexOf(l), d||0, f??(m==='guitar'&&!d&&b%1===.5?'u':'')]); }));
   notes.push([L.bars*L.beatsPerBar, 0, m==='drum'?0:2, 'a']);
   notes.sort((a,b)=>a[0]-b[0]);
-  return {...L, level:'L'+(i+1), desc:'기본기 레슨', lanes, notes, melody:[], lesson:true};
+  const phases = build ? [[0,'1단계 · 킥과 스네어만 먼저'],[build,'2단계 · 이제 전체 리듬']] : [[0,'시작 · 메트로놈 소리에 맞춰요']];
+  return {...L, level:'L'+(i+1), desc:'기본기 레슨', lanes, notes, melody:[], lesson:true, build, phases};
 }
 function buildChart(m, i, kind='song'){
   if(kind==='lesson') return lessonChart(m,i);
@@ -610,6 +623,8 @@ function start(opt){
   opt = opt && opt.type ? null : opt; // 버튼 클릭 이벤트는 옵션이 아님
   try{ navigator.wakeLock?.request('screen').then(w=>wake=w).catch(()=>{}); }catch(_){}
   initAudio().then(()=>{
+    if(opt?.demo){ const nb=Math.min(chart.bars, chart.pat ? chart.pat.length*Math.max(1,Math.ceil(4/chart.pat.length)) + (chart.build||0) : 4);
+      opt={replay:{chart, speed:set.speed, a:1, b:nb, loop:false, offset:0, ev:[], demo:true}}; }
     const rp=opt?.replay;
     // 모드별 믹스: 내가 치는 악기가 가장 또렷하게
     BUS.kit.gain.value = mode==='drum' ? 2.0 : .8; BUS.band.gain.value = mode==='drum' ? .62 : .85; BUS.mel.gain.value = mode==='drum' ? .7 : .72; master.gain.value = mode==='drum' ? .9 : .66;
@@ -623,6 +638,7 @@ function start(opt){
     const base = sectionNotes(spb,bpb,a,b,!LOOP && lastBar);
     const secLen = (b-a+1)*bpb*spb;
     notes = base.map(n=>({...n}));
+    if(rp?.demo && !rp.ev.length){ for(const n of base){ rp.ev.push([n.t,n.lane,1],[n.t+(n.dur>0?n.dur+.02:.07),n.lane,0]); if(mode==='guitar') rp.ev.push([n.t+.02,n.lane,2,n.f.includes('u')?'u':'d']); } rp.ev.sort((x,y)=>x[0]-y[0]); }
     const s0=(a-1)*bpb, s1=b*bpb;
     const mel = chart.melody.filter(([x])=>x>=s0-.001 && (x<s1-.001 || (!LOOP && lastBar && x<s1+.001))).map(([x,m,d])=>({t:(x-s0)*spb, m, d:d*spb}));
     const tailEnd = Math.max(0,...base.map(n=>n.t+n.dur));
@@ -632,7 +648,7 @@ function start(opt){
           replay:rp||null, ri:0, lastHit:[], off:(rp?rp.offset:set.offset)/1000, bars:{}, hype:0,
           rec: rp ? null : {chart, speed, a, b, loop:LOOP, offset:set.offset, ev:[]},
           nextClick:0, lap:1, mel, mi:0, mlap:0, bg:backing(s0,s1,spb,bpb,!LOOP && lastBar), bi:0, blap:0, full: !rp && !chart.map && a===1 && b===chart.bars && !LOOP, key: mode+':'+(chart.lesson?chart.level:chart.title), prog:0,
-          score:0, combo:0, max:0, p:0, g:0, m:0, errs:[], early:0, late:0, dirOK:0, dirBad:0};
+          score:0, combo:0, max:0, ls:{}, speed, p:0, g:0, m:0, errs:[], early:0, late:0, dirOK:0, dirBad:0};
     for(let i=0;i<bpb;i++) play(i?'clickLo':'click', actx.currentTime+.4+i*spb);
     held.fill(0); ptr.clear(); for(let i=0;i<NL;i++) mute(i,.05);
     crowdStart(st.t0-lead+.2);
@@ -664,6 +680,7 @@ function pause(){
 function resume(){ show(null); actx.resume().then(()=>{running=true; raf=requestAnimationFrame(loop);}); }
 function finish(){
   running=false; $('hud').hidden=true;
+  if(st.replay?.demo){ crowdStop(.5); show('lessonScr'); return; }
   const total=Math.max(1,st.p+st.g+st.m), acc=(st.p+st.g*.6)/total*100;
   const grade= acc>=95?'S':acc>=85?'A':acc>=70?'B':acc>=50?'C':'D';
   $('grade').textContent=grade; $('rscore').textContent=st.score.toLocaleString('ko-KR')+'점';
@@ -675,11 +692,21 @@ function finish(){
   const tip = Math.abs(avg)<12 ? '박자가 아주 안정적이에요.' : avg<0 ? '전체적으로 조금 빨리 치는 편이에요. 한 박자 기다린다는 느낌으로 쳐 보세요.' : '전체적으로 조금 늦게 치는 편이에요. 노트가 판정선에 닿기 직전에 준비하세요.';
   const dn=st.dirOK+st.dirBad, dtip = mode==='guitar' ? (dn ? ` 스트럼 방향은 ${dn}번 중 ${st.dirOK}번 맞았어요.` : ' 다음엔 화살표 방향으로 쓸어 쳐 보세요.') : '';
   $('tbar').innerHTML = `빠름 ${ep}% · 느림 ${100-ep}%<div class="bar"><i style="width:${ep}%;background:#3fe0d0"></i><i style="width:${100-ep}%;background:#ff6b2c"></i></div><p class="help" style="margin-top:8px">${tip}${dtip}</p>`;
-  let msg='';
+  let msg=''; $('nextSpd').hidden=true;
+  // 악기별 조언
+  { let worst=null, bias=null;
+    for(const [i,v] of Object.entries(st.ls||{})){ if(v.n<4) continue; const mr=v.m/v.n; if(mr>=.12 && (!worst||mr>worst.r)) worst={i:+i,r:mr,m:v.m};
+      const e=v.e/v.n, l=v.l/v.n; if(Math.max(e,l)>=.45 && (!bias||Math.max(e,l)>bias.r)) bias={i:+i,r:Math.max(e,l),early:e>l}; }
+    const nm=i=>LANES[i]?.name||'';
+    const lt = (worst? ` ${nm(worst.i)} 노트를 가장 많이 놓쳤어요(${worst.m}번). 그 레인만 눈으로 따라가며 한 번 더 해 보세요.`:'') + (bias? ` ${nm(bias.i)} 노트는 자주 ${bias.early?'빨랐어요':'늦었어요'}.`:'');
+    if(lt) $('tbar').querySelector('.help').textContent += lt; }
   if(st.full && chart.lesson){
-    const old=BEST[st.key], pass=acc>=80;
-    if(pass && (!old || st.score>old.score)){ BEST[st.key]={score:st.score, grade}; try{localStorage.setItem('groove-best',JSON.stringify(BEST));}catch(_){} renderList(); }
-    msg = pass ? '레슨 통과! 다음 레슨으로 넘어가도 좋아요' : '정확도 80%가 넘으면 통과예요. 속도를 낮춰 다시 해 보세요';
+    const old=BEST[st.key], pass=acc>=80, sp=st.speed;
+    if(pass){ BEST[st.key]={score:Math.max(st.score,old?.score||0), grade, sp:Math.max(sp, old?.sp??0)}; try{localStorage.setItem('groove-best',JSON.stringify(BEST));}catch(_){} renderList(); }
+    const stars=starsOf(BEST[st.key]), nx=STEPS.find(x=>x>sp);
+    msg = pass ? `레슨 통과! ${'★'.repeat(stars)}${'☆'.repeat(3-stars)}` + (nx ? ` 이제 ${nx}%로 올려 보세요` : ' 원래 속도까지 완성! 다음 레슨으로 넘어가요')
+               : sp>70 ? `정확도 80%가 넘으면 통과예요. ${STEPS.filter(x=>x<sp).pop()}%로 낮춰서 다시 해 보세요` : '정확도 80%가 넘으면 통과예요. 시범 연주를 다시 보고 해 보세요';
+    if(pass && nx){ $('nextSpd').hidden=false; $('nextSpd').textContent=`${nx}% 속도로 바로 도전`; $('nextSpd').dataset.s=nx; }
   } else if(st.full){
     const old=BEST[st.key];
     if(!old || st.score>old.score){ BEST[st.key]={score:st.score, grade}; msg=old?'최고 기록 경신!':'첫 기록 저장!'; try{localStorage.setItem('groove-best',JSON.stringify(BEST));}catch(_){} renderList(); }
@@ -712,11 +739,12 @@ function finish(){
 }
 function updHud(){
   $('score').textContent=st.score.toLocaleString('ko-KR'); $('combo').textContent='콤보 '+st.combo;
-  $('loopInfo').textContent = st.replay ? '내 연주 다시 보기' : chart.map ? `틀린 마디 연습 (${chart.map.join(', ')}마디) · ${st.lap}회째` : st.loop ? `${st.a}~${st.b}마디 반복 · ${st.lap}회째` : '';
+  $('loopInfo').textContent = st.replay?.demo ? '시범 연주 · 잘 보고 들어 보세요' : st.replay ? '내 연주 다시 보기' : chart.map ? `틀린 마디 연습 (${chart.map.join(', ')}마디) · ${st.lap}회째` : st.loop ? `${st.a}~${st.b}마디 반복 · ${st.lap}회째` : '';
   $('metroBtn').setAttribute('aria-pressed', set.metro);
 }
 function judge(kind, n, dt, tail){
   if(!tail) barStat(n,kind);
+  if(n && !tail && st.ls){ const v=st.ls[n.lane]||(st.ls[n.lane]={n:0,m:0,e:0,l:0}); v.n++; if(kind==='miss') v.m++; else if(dt<-.025) v.e++; else if(dt>.025) v.l++; }
   if(kind==='miss'){ st.m++; if(st.combo>=10) st.hype*=.5; st.combo=0; crowdLevel(st.hype); }
   else{
     st.combo++; st.max=Math.max(st.max,st.combo);
@@ -1053,6 +1081,21 @@ function drawScene(t){
       cx.globalAlpha=1;
     }
   }
+  // 레슨: 박 세기(1 & 2 & ...)와 단계 안내
+  if(st && chart.lesson && t>-st.bpb*st.spb){
+    const pos=Math.max(0,t)/st.spb, bt=Math.floor(pos+1e-4), half=(pos-bt)>=.5, sub=t<0?-1:(bt%st.bpb)*2+(half?1:0);
+    const n=st.bpb*2, w=Math.min(W*.86,360), x0=W/2-w/2, y=H*.085;
+    cx.textAlign='center'; cx.textBaseline='middle';
+    for(let k=0;k<n;k++){ const on=k===sub, lab=k%2? '&' : String(k/2+1);
+      cx.fillStyle= on ? '#ff6b2c' : k%2 ? '#a29fbf88' : '#f4f1ffaa'; cx.font = on ? '26px "Black Han Sans",sans-serif' : (k%2?'700 15px "Gothic A1",sans-serif':'20px "Black Han Sans",sans-serif');
+      cx.fillText(lab, x0+w*(k+.5)/n, y); }
+    cx.textBaseline='alphabetic';
+    const ph=chart.phases||[], bar=t<0?0:Math.floor(pos/st.bpb+1e-4); let cur=null; for(const p of ph) if(bar>=p[0]) cur=p;
+    if(cur){ const since=t-cur[0]*st.bpb*st.spb, a = since<-.0 && cur[0]>0 ? 0 : since<2.6 ? 1 : since<3.2 ? 1-(since-2.6)/.6 : 0;
+      if(a>0){ cx.globalAlpha=a; cx.font='800 17px "Gothic A1",sans-serif'; const tw=cx.measureText(cur[1]).width+32;
+        cx.fillStyle='#0b0a14d0'; cx.beginPath(); cx.roundRect(W/2-tw/2,H*.135,tw,38,19); cx.fill();
+        cx.fillStyle= cur[0]>0 ? '#3fe0d0' : '#f5e663'; cx.fillText(cur[1], W/2, H*.135+25); cx.globalAlpha=1; } }
+  }
   // 카운트인
   if(st && t<0){
     const c=Math.ceil(-t/st.spb);
@@ -1191,7 +1234,7 @@ function renderList(){
     const mid=document.createElement('span'); const t=document.createElement('b'); t.textContent=x.title;
     const d=document.createElement('small'); d.textContent= set.kind==='lesson' ? `${x.beatsPerBar}/4박자 · ${x.bpm} BPM · ${x.bars}마디` : `${x.desc} · ${x.bpm} BPM`;
     mid.append(t,d);
-    const rk=document.createElement('span'); rk.className='rk'+(set.kind==='lesson'&&r?' ok':''); rk.textContent= r ? (set.kind==='lesson'?'✓':r.grade) : '';
+    const rk=document.createElement('span'); rk.className='rk'+(set.kind==='lesson'&&r?' ok':''); rk.textContent= r ? (set.kind==='lesson'?(r.sp===undefined?'✓':'★'.repeat(starsOf(r))):r.grade) : '';
     b.append(lv,mid,rk); L.append(b);
   });
   L.querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest'});
@@ -1203,10 +1246,20 @@ $('list').addEventListener('click',e=>{
   set.from=1; set.to=99; applySet(); save();
   if(set.kind==='lesson') openLesson();
 });
+const STEPS=[70,85,100];
+function starsOf(r){ if(!r) return 0; const sp=r.sp??70; return STEPS.filter(x=>sp>=x).length; }
+function renderSpeed(){
+  const E=$('lSpeed'), r=BEST[mode+':L'+(curIdx()+1)], have=starsOf(r); E.textContent='';
+  STEPS.forEach((v,k)=>{ const b=document.createElement('button'); b.dataset.s=v; b.setAttribute('aria-pressed', set.speed===v);
+    const t=document.createElement('span'); t.textContent=['느리게','보통','원래 속도'][k]+' '+v+'%'; const st2=document.createElement('small'); st2.textContent='★'.repeat(k+1)+(have>k?' 통과':''); b.append(t,st2); E.append(b); });
+}
 function openLesson(){
   const L=LESSONS[mode][curIdx()];
   $('lLevel').textContent=`${mode==='drum'?'드럼':'기타'} 기본기 레슨 ${curIdx()+1} / ${LESSONS[mode].length}`;
   $('lTitle').textContent=L.title; $('lText').textContent=L.text;
+  { const ch=lessonChart(mode,curIdx()), r=BEST[mode+':L'+(curIdx()+1)], have=starsOf(r);
+    set.speed = STEPS[Math.min(have,2)]; applySet(); save(); renderSpeed();
+    $('lHow').textContent = `정확도 80%가 넘으면 통과예요. 70%로 통과하면 ★, 85%면 ★★, 100%면 ★★★. 느린 속도부터 하나씩 올려 보세요.` + (ch.build ? ' 처음 4마디는 킥과 스네어만 치고, 그다음부터 하이햇까지 전부 쳐요.' : ''); }
   const G=$('lGrid'); G.textContent='';
   const res = L.pat.flat().some(([b])=>b%0.5) ? .25 : L.pat.flat().some(([b])=>b%1) ? .5 : 1;
   const steps=Math.round(L.beatsPerBar/res), cnt=['','e','&','a'];
@@ -1237,6 +1290,8 @@ function openLesson(){
   show('lessonScr'); $('lessonScr').scrollTop=0;
 }
 $('lStart').addEventListener('click', start);
+$('lDemo').addEventListener('click', ()=>start({demo:true}));
+$('lSpeed').addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; set.speed=+b.dataset.s; applySet(); save(); renderSpeed(); });
 $('lBack').addEventListener('click', ()=>show('title'));
 function fillBars(n){
   for(const id of ['from','to']){ const s=$(id); if(s.options.length===n) continue; s.textContent=''; for(let i=1;i<=n;i++) s.add(new Option(i,i)); }
@@ -1287,6 +1342,7 @@ window.claude?.hot?.snapshot?.(()=>({...set}));
 window.claude?.hot?.ready?.(d=>{ if(d && Object.keys(d).length) loadSet(d); });
 $('stop').addEventListener('click',()=>{ show(null); st.full=false; actx.resume(); finish(); });
 $('start').addEventListener('click', start);
+$('nextSpd').addEventListener('click', e=>{ set.speed=+e.currentTarget.dataset.s; applySet(); save(); start(); });
 $('again').addEventListener('click', ()=>{ if(chart.map && !weak.length) applySet(); start(); });
 $('weakBtn').addEventListener('click', ()=>{ if(!weak.length) return; chart=practiceChart(weakBase, weak); start(); });
 $('replayBtn').addEventListener('click', ()=>{ if(lastRec) start({replay:lastRec}); });
