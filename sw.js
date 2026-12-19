@@ -1,5 +1,5 @@
 // 그루브 레인 서비스 워커: 앱 파일을 저장해 두고 인터넷 없이도 실행되게 해요.
-const CACHE = 'groove-lane-2c2e8e4c84';
+const CACHE = 'groove-lane-e4346b730e';
 const APP = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png',
   './icons/maskable-192.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-64.png'];
 self.addEventListener('install', e => {
