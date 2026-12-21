@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="그루브 레인">
-<meta name="claude:search" content="모바일용 드럼, 기타, 피아노, DJ 연습 리듬게임입니다. DJ 모드는 하우스, 테크노, 힙합, 트랩, 덥스텝 등 게임 안에서 직접 작곡해 신스로 연주하는 클럽 트랙 12곡에 맞춰 턴테이블 두 대의 스크래치와 호른, 스탭, 레이저 이펙트 패드를 누릅니다. 드럼과 기타는 세로 화면, 피아노는 가로 화면의 두 옥타브 건반(흰 건반 15, 검은 건반 10)으로 곡 멜로디를 치고 손가락 번호가 나오는 피아노 레슨이 있습니다. 드럼 모드는 크래시, 하이햇, 스네어, 탐, 킥 다섯 줄, 기타 모드는 곡마다 코드 네 줄로 노트가 떨어지고, 기타에는 길게 누르는 노트와 다운 업 스트럼 방향, 코드 운지 그림이 있습니다. 기타는 코드 스트럼 말고 멜로디 태핑 방식도 있어 줄 여섯 개 레인에 프렛 숫자가 적힌 노트를 두드려 한 음씩 멜로디를 칩니다. 녹음한 악기 소리와 밴드 반주, 관객 함성, 속도 조절, 메트로놈, 구간 반복, 틀린 마디 연습, 내 연주 다시 보기를 지원합니다. 작은 별, 환희의 송가, 징글벨, 아리랑, 캉캉, 터키 행진곡 등 저작권이 끝난 명곡 100곡을 입문, 초급, 중급, 고급으로 나눠 담았고 드럼, 기타, 피아노 기본기 레슨을 단계별로 멜로디 반주와 함께 연습하고, 타이밍 보정 기능과 Perfect, Good, Miss 판정과 점수, 콤보, 빠름과 느림 표시가 있고 어두운 무대 조명 분위기입니다. 노트 낙하형 리듬게임, 드럼 연습 앱과 비슷합니다.">
+<meta name="claude:search" content="모바일용 드럼, 기타, 피아노, DJ 연습 리듬게임입니다. DJ 모드는 하우스, 테크노, 힙합, 트랩, 덥스텝 등 게임 안에서 직접 작곡해 신스로 연주하는 클럽 트랙 24곡과 환희의 송가, 캉캉, 터키 행진곡 같은 명곡 EDM 리믹스 12곡에 맞춰 턴테이블 두 대의 스크래치와 호른, 스탭, 레이저 이펙트 패드를 누릅니다. 드럼과 기타는 세로 화면, 피아노는 가로 화면의 두 옥타브 건반(흰 건반 15, 검은 건반 10)으로 곡 멜로디를 치고 손가락 번호가 나오는 피아노 레슨이 있습니다. 드럼 모드는 크래시, 하이햇, 스네어, 탐, 킥 다섯 줄, 기타 모드는 곡마다 코드 네 줄로 노트가 떨어지고, 기타에는 길게 누르는 노트와 다운 업 스트럼 방향, 코드 운지 그림이 있습니다. 기타는 코드 스트럼 말고 멜로디 태핑 방식도 있어 줄 여섯 개 레인에 프렛 숫자가 적힌 노트를 두드려 한 음씩 멜로디를 칩니다. 녹음한 악기 소리와 밴드 반주, 관객 함성, 속도 조절, 메트로놈, 구간 반복, 틀린 마디 연습, 내 연주 다시 보기를 지원합니다. 작은 별, 환희의 송가, 징글벨, 아리랑, 캉캉, 터키 행진곡 등 저작권이 끝난 명곡 100곡을 입문, 초급, 중급, 고급으로 나눠 담았고 드럼, 기타, 피아노 기본기 레슨을 단계별로 멜로디 반주와 함께 연습하고, 타이밍 보정 기능과 Perfect, Good, Miss 판정과 점수, 콤보, 빠름과 느림 표시가 있고 어두운 무대 조명 분위기입니다. 노트 낙하형 리듬게임, 드럼 연습 앱과 비슷합니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gothic+A1:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -451,11 +451,58 @@ const DJT=[
   hook:[[0,72,.5],[.5,72,.25],[1,79,.5],[1.75,79,.25],[2.5,76,.5],[3,72,.75],[4,74,.5],[4.5,74,.25],[5,79,.5],[5.75,79,.25],[6.5,83,.5],[7,79,.75],[8,76,.5],[8.5,76,.25],[9,81,.5],[9.75,81,.25],[10.5,84,.5],[11,81,.75],[12,77,.5],[12.5,77,.25],[13,81,.5],[13.75,84,.25],[14.5,81,.5],[15,77,1]]},
  {title:'메탈 스텝', desc:'덥스텝 · 직접 만든 곡', bpm:140, grade:14, prog:['Am','F','Dm','E'], lead:'sq', bass:'wob', form:'I4 B4 D8 R4 B4 D8',
   drum:{k:'x.........x.....', s:'........x.......', h:'x.x.x.x.x.x.x.x.', o:''},
-  hook:[[0,81,1],[1.5,79,.5],[2,76,2],[4,77,1],[5.5,76,.5],[6,72,2],[8,74,1],[9.5,77,.5],[10,81,2],[12,80,1],[13,76,1],[14,71,2]]}
+  hook:[[0,81,1],[1.5,79,.5],[2,76,2],[4,77,1],[5.5,76,.5],[6,72,2],[8,74,1],[9.5,77,.5],[10,81,2],[12,80,1],[13,76,1],[14,71,2]]},
+ {title:'비 오는 카페', desc:'재즈 힙합 · 직접 만든 곡', bpm:84, grade:2, prog:['F','Em','Dm','C'], lead:'bell', bass:'walk', swing:.2, form:'I4 V8 D8 R4 D8 O4',
+  drum:{k:'x.......x.x.....', s:'....x.......x...', h:'x.x.x.x.x.x.x.x.', o:''},
+  hook:[[0,81,1],[1.5,77,.5],[2,84,1.5],[4,79,1],[5.5,76,.5],[6,83,1.5],[8,77,1],[9.5,74,.5],[10,81,1.5],[12,76,.5],[12.5,79,.5],[13,84,1],[14,79,2]]},
+ {title:'해변 노을', desc:'칠아웃 · 직접 만든 곡', bpm:92, grade:1, prog:['C','Am','F','G'], lead:'pluck', bass:'walk', form:'I4 V8 D8 R4 D8 O4',
+  drum:{k:'x.......x.......', s:'....x.......x...', h:'x.x.x.x.x.x.x.x.', o:''},
+  hook:[[0,76,.75],[1,79,.5],[1.5,84,1],[3,79,1],[4,76,.75],[5,72,.5],[5.5,69,1.5],[8,77,.75],[9,81,.5],[9.5,84,1.5],[12,83,.75],[13,79,.5],[13.5,74,2]]},
+ {title:'딥 블루', desc:'딥 하우스 · 직접 만든 곡', bpm:122, grade:3, prog:['Am','Em','Dm','Em'], lead:'pluck', bass:'off', duck:1, form:'I4 B4 D8 R4 B4 D8',
+  drum:{k:'x...x...x...x...', c:'....x.......x...', h:'..x...x...x...x.', o:''},
+  hook:[[0,76,.5],[.75,72,.5],[2.5,69,.5],[3,72,.5],[4,79,.5],[4.75,76,.5],[6.5,71,.5],[7,74,.5],[8,77,.5],[8.75,74,.5],[10.5,69,.5],[11,72,.5],[12,79,.5],[12.75,76,.5],[14.5,71,1]]},
+ {title:'골드 펑크', desc:'누디스코 · 직접 만든 곡', bpm:112, grade:5, prog:['Dm','G','Em','Am'], lead:'sq', bass:'disco', duck:1, form:'I4 B4 D8 R4 B4 D8',
+  drum:{k:'x...x...x...x...', s:'....x.......x...', h:'x.x.x.x.x.x.x.x.', o:'..x.......x.....'},
+  hook:[[0,74,.25],[.5,77,.25],[.75,81,.5],[1.5,77,.25],[2,74,.5],[3,72,.5],[4,79,.25],[4.5,83,.25],[4.75,86,.5],[5.5,83,.25],[6,79,.5],[7,74,.5],[8,76,.25],[8.5,79,.25],[8.75,83,.5],[9.5,79,.25],[10,76,.5],[11,74,.5],[12,72,.25],[12.5,76,.25],[12.75,81,.75],[14,76,1.5]]},
+ {title:'레게톤 파티', desc:'레게톤 · 직접 만든 곡', bpm:95, grade:6, prog:['Am','Dm','F','E'], lead:'pluck', bass:'808', form:'I4 B4 D8 R4 B4 D8',
+  drum:{k:'x...x...x...x...', s:'...x..x....x..x.', h:'x.x.x.x.x.x.x.x.', o:''},
+  hook:[[0,76,.5],[.75,76,.5],[1.5,77,.5],[2.5,76,.5],[3,74,.5],[4,74,.5],[4.75,74,.5],[5.5,77,.5],[6.5,81,.5],[7,77,.5],[8,77,.5],[8.75,77,.5],[9.5,81,.5],[10.5,84,.5],[11,81,.5],[12,80,.5],[12.75,76,.5],[13.5,71,.5],[14.5,68,1]]},
+ {title:'솜사탕 구름', desc:'퓨처 베이스 · 직접 만든 곡', bpm:150, grade:7, prog:['F','G','Em','Am'], lead:'saw', bass:'reese', duck:1, form:'I4 B4 D8 R4 B4 D8',
+  drum:{k:'x.........x.....', s:'........x.......', h:'x.x.x.x.x.x.x.x.', o:''},
+  hook:[[0,84,.75],[.75,81,.75],[1.5,79,1],[3,77,1],[4,79,.75],[4.75,83,.75],[5.5,86,1],[7,83,1],[8,79,.75],[8.75,76,.75],[9.5,79,1.5],[12,81,.75],[12.75,84,.75],[13.5,88,2.5]]},
+ {title:'레트로 오락실', desc:'칩튠 · 직접 만든 곡', bpm:140, grade:8, prog:['C','F','G','C'], lead:'sq', bass:'saw8', form:'I4 B4 D8 R4 B4 D8',
+  drum:{k:'x...x...x...x...', s:'....x.......x...', h:'x.x.x.x.x.x.x.x.', o:''},
+  hook:[[0,72,.25],[.25,76,.25],[.5,79,.25],[.75,84,.25],[1,79,.5],[1.5,76,.5],[2,79,1],[3,76,.5],[3.5,72,.5],[4,77,.25],[4.25,81,.25],[4.5,84,.25],[4.75,89,.25],[5,84,.5],[5.5,81,.5],[6,84,1],[7,81,.5],[7.5,77,.5],[8,79,.25],[8.25,83,.25],[8.5,86,.25],[8.75,91,.25],[9,86,.5],[9.5,83,.5],[10,86,1],[11,83,.5],[11.5,79,.5],[12,84,1.5],[13.5,79,.5],[14,76,.5],[14.5,79,.5],[15,84,1]]},
+ {title:'아프로 선셋', desc:'아프로 하우스 · 직접 만든 곡', bpm:122, grade:10, prog:['Am','Am','Dm','Em'], lead:'bell', bass:'off', duck:1, form:'I4 B4 D8 R4 B4 D8',
+  drum:{k:'x...x...x...x...', c:'......x.......x.', s:'...x.....x....x.', h:'..x...x...x...x.', o:''},
+  hook:[[0,69,.5],[.5,72,.5],[1,76,.5],[1.75,74,.5],[2.5,72,.5],[3,69,1],[4,69,.5],[4.5,72,.5],[5,76,.5],[5.75,79,.5],[6.5,76,.5],[7,72,1],[8,74,.5],[8.5,77,.5],[9,81,.5],[9.75,77,.5],[10.5,74,.5],[11,77,1],[12,76,.5],[12.5,79,.5],[13,83,.5],[13.75,79,.5],[14.5,76,1.5]]},
+ {title:'투스텝 나이트', desc:'UK 개러지 · 직접 만든 곡', bpm:132, grade:11, prog:['Em','C','G','Dm'], lead:'pluck', bass:'off', swing:.25, form:'I4 B4 D8 R4 B4 D8',
+  drum:{k:'x.........x.....', s:'....x.......x...', h:'..x...x...x...xx', o:''},
+  hook:[[0,76,.5],[.5,79,.25],[1,83,.5],[2,79,.5],[2.75,76,.75],[4,72,.5],[4.5,76,.25],[5,79,.5],[6,84,.5],[6.75,79,.75],[8,79,.5],[8.5,83,.25],[9,86,.5],[10,83,.5],[10.75,79,.75],[12,77,.5],[12.5,81,.25],[13,74,.5],[14,77,.5],[14.75,74,1]]},
+ {title:'스윙 스윙', desc:'일렉트로 스윙 · 직접 만든 곡', bpm:125, grade:12, prog:['Am','Dm','E','Am'], lead:'sq', bass:'walk', swing:.33, duck:1, form:'I4 B4 D8 R4 B4 D8',
+  drum:{k:'x...x...x...x...', c:'....x.......x...', h:'x.x.x.x.x.x.x.x.', o:''},
+  hook:[[0,76,.5],[.5,77,.5],[1,76,.5],[1.5,74,.5],[2,72,1],[3,69,1],[4,74,.5],[4.5,77,.5],[5,81,.5],[5.5,77,.5],[6,74,1],[7,77,1],[8,80,.5],[8.5,83,.5],[9,80,.5],[9.5,76,.5],[10,74,1],[11,71,1],[12,69,.5],[12.5,72,.5],[13,76,.5],[13.5,81,.5],[14,80,.5],[14.5,81,1.5]]},
+ {title:'브레이크 댄스', desc:'브레이크비트 · 직접 만든 곡', bpm:130, grade:13, prog:['Em','G','Am','C'], lead:'saw', bass:'saw8', form:'I4 B4 D8 R4 B4 D8',
+  drum:{k:'x......x..x.....', s:'....x.......x..x', h:'x.x.x.x.x.x.x.x.', o:''},
+  hook:[[0,79,.5],[.5,76,.5],[1,71,1],[2.5,74,.5],[3,76,1],[4,79,.5],[4.5,83,.5],[5,86,1],[6.5,83,.5],[7,79,1],[8,81,.5],[8.5,76,.5],[9,72,1],[10.5,76,.5],[11,81,1],[12,79,.5],[12.5,84,.5],[13,88,1.5],[14.5,84,1.5]]},
+ {title:'하드 스타일', desc:'하드스타일 · 직접 만든 곡', bpm:150, grade:14, prog:['Em','C','Am','Dm'], lead:'saw', bass:'none', hardk:1, form:'I4 B4 D8 R4 B4 D8',
+  drum:{k:'x...x...x...x...', c:'....x.......x...', h:'..x...x...x...x.', o:''},
+  hook:[[0,76,1],[1,79,.5],[1.5,83,1],[3,79,1],[4,79,1],[5,76,.5],[5.5,72,1],[7,76,1],[8,81,1],[9,76,.5],[9.5,72,1],[11,69,1],[12,74,1],[13,77,.5],[13.5,81,1],[15,74,1]]}
 ];
+// 아는 곡 리믹스: 게임 속 저작권 끝난 곡의 앞 8마디 멜로디와 화음을 장르 틀에 얹음
+[['작은 별','썸머 스플래시',104,1,'트로피컬'],['환희의 송가','네온 첫걸음',124,2,'하우스'],['캐논','새벽 버스',80,3,'로파이'],
+ ['징글벨','레몬 스카이',120,5,'디스코'],['라 쿠카라차','레게톤 파티',96,6,'레게톤'],['코로부시카','레트로 오락실',140,7,'칩튠'],
+ ['산왕의 궁전에서','펄스 시티',130,9,'테크노'],['아이네 클라이네 나흐트무지크','별빛 레이브',134,10,'트랜스'],['교향곡 40번','솜사탕 구름',150,11,'퓨처 베이스'],
+ ['캉캉','하이퍼 루프',128,12,'빅룸'],['터키 행진곡','스윙 스윙',125,13,'일렉트로 스윙'],['운명 교향곡','메탈 스텝',140,14,'덥스텝']
+].forEach(([song,tpl,bpm,grade,genre])=>{ const S=SONGS.find(x=>x.title===song), T=DJT.find(x=>x.title===tpl); if(!S||!T) return;
+  const mel=S.melody.filter(([b])=>b<32), ms=mel.map(x=>x[1]).sort((a,b)=>a-b), med=ms[ms.length>>1], sh=12*Math.round((77-med)/12);
+  DJT.push({...T, title:(song==='아이네 클라이네 나흐트무지크'?'아이네 클라이네':song)+' '+genre+' 리믹스', desc:genre+' 리믹스 · 원곡 '+S.desc.replace(/\s*[‘'"].*$/,''), bpm, grade, remix:true,
+    hook:mel.map(([b,m,d])=>[b,m+sh,Math.min(d,2)]), hookLen:32, cl:(S.chords||[]).filter(([x])=>x<32) }); });
+function djCl(T,x){ const L=T.hookLen||16; x=((x%L)+L)%L; if(!T.cl) return T.prog[Math.floor(x/4)%T.prog.length]; let c=T.cl[0][1]; for(const [y,n] of T.cl){ if(y<=x+.001) c=n; else break; } return c; }
+DJT.sort((a,b)=>a.grade-b.grade||a.bpm-b.bpm);
 const DJSONGS=DJT.map(T=>{ const secs=[]; let bar=0;
   for(const p of T.form.split(' ')){ const t=p[0], n=+p.slice(1); for(let i=0;i<n;i++) secs.push({t,i,n}); bar+=n; }
-  const chords=[]; for(let b=0;b<bar;b++) chords.push([b*4, T.prog[b%4]]);
+  const chords=[]; for(let b=0;b<bar;b++) for(let x=0;x<4;x+=.5){ const c=djCl(T,b*4+x); if(x===0||c!==chords[chords.length-1][1]) chords.push([b*4+x,c]); }
   return {...T, beatsPerBar:4, bars:bar, secs, chords, melody:[], dj:true};
 });
 // ---------- DJ 트랙 신스 ----------
@@ -510,7 +557,7 @@ function djBacking(s0,s1,spb,bpb,fin){ // 곡 구성(인트로·빌드업·드�
   const ev=[], T=chart, add=(b,k,o)=>{ if(b>=s0-.001 && b<s1-.001) ev.push({t:(b-s0)*spb,k,...o}); };
   const sw=T.swing||0, st16=i=>i/4+(i%2?sw*.5:0), D=T.drum;
   for(let bar=Math.floor((s0+.001)/4); bar<Math.ceil((s1-.001)/4); bar++){ const ob=T.map?T.map[bar]-1:bar, S=T.secs[ob]; if(!S) continue;
-    const b0=bar*4, c=T.prog[ob%4], ty=S.t, root=ROOT[c]??33, ms=voicing(c,null).map(m=>m+12);
+    const b0=bar*4, c=djCl(T,ob*4), ty=S.t, root=ROOT[c]??33, ms=voicing(c,null).map(m=>m+12), cA=o=>djCl(T,ob*4+o), msA=o=>voicing(cA(o),null).map(m=>m+12), L=T.hookLen||16, lb=ob%(L/4);
     const pat=(str,fn)=>{ for(let i=0;i<16;i++) if(str&&str[i]==='x') fn(st16(i),i); };
     // 드럼
     if(ty==='B'){ const last=S.i===S.n-1;
@@ -519,28 +566,29 @@ function djBacking(s0,s1,spb,bpb,fin){ // 곡 구성(인트로·빌드업·드�
       if(S.i===0) add(b0,'xr',{d:S.n*4*spb,v:1});
     } else if(ty!=='R'){
       const full = ty==='D'||ty==='V';
-      pat(D.k,o=>add(b0+o,'xk',{v:ty==='I'?.8:1,duck:T.duck,l:T.bass==='808'&&false}));
+      pat(D.k,o=>add(b0+o,'xk',{v:ty==='I'?.8:1,duck:T.duck,l:!!T.hardk}));
       if(full){ pat(D.c,o=>add(b0+o,'xc',{v:.9})); pat(D.s,o=>add(b0+o,'xs',{v:1})); pat(D.o,o=>add(b0+o,'xo',{v:.8})); }
       pat(D.h,(o,i)=>add(b0+o,'xh',{v:(i%4===2?.9:.55)*(ty==='I'?.7:1)}));
       if(ty==='D' && S.i===0) add(b0,'xcr',{v:1});
     } else pat(D.h,(o,i)=>i%2===0 && add(b0+o,'xh',{v:.35}));
     // 베이스
-    if(ty==='D'||ty==='V'){ const sty=T.bass, R=root+(['808','reese','wob'].includes(sty)?0:12);
-      if(sty==='off') for(let i=0;i<4;i++) add(b0+i+.5,'xb',{m:R,d:spb*.4,v:1,sty});
-      else if(sty==='roll') for(let i=0;i<16;i++){ if(i%4) add(b0+i/4,'xb',{m:R,d:spb*.22,v:.8,sty}); }
-      else if(sty==='disco') for(let i=0;i<8;i++) add(b0+i/2,'xb',{m:R+(i%2?12:0),d:spb*.42,v:.9,sty});
-      else if(sty==='walk'){ add(b0,'xb',{m:R,d:spb*1.4,v:1,sty}); add(b0+2,'xb',{m:FIFTH[c]??R+7,d:spb*.9,v:.8,sty}); add(b0+3.5,'xb',{m:R,d:spb*.45,v:.7,sty}); }
-      else if(sty==='saw8') for(let i=0;i<8;i++) add(b0+i/2,'xb',{m:R,d:spb*.42,v:i%2?.7:1,sty});
-      else if(sty==='808'){ const ks=[]; pat(D.k,o=>ks.push(o)); ks.forEach((o,j)=>add(b0+o,'xb',{m:R,d:spb*((ks[j+1]??4)-o),v:1,sty})); }
-      else if(sty==='reese') add(b0,'xb',{m:R,d:spb*3.95,v:1,sty});
-      else if(sty==='wob'){ add(b0,'xb',{m:R,d:spb*1.95,v:1,sty}); add(b0+2,'xb',{m:R,d:spb*1.95,v:1,sty}); } }
+    if(ty==='D'||ty==='V'){ const sty=T.bass, up=['808','reese','wob'].includes(sty)?0:12, R=o=>(ROOT[cA(o)]??33)+up;
+      if(sty==='off') for(let i=0;i<4;i++) add(b0+i+.5,'xb',{m:R(i+.5),d:spb*.4,v:1,sty});
+      else if(sty==='roll') for(let i=0;i<16;i++){ if(i%4) add(b0+i/4,'xb',{m:R(i/4),d:spb*.22,v:.8,sty}); }
+      else if(sty==='disco') for(let i=0;i<8;i++) add(b0+i/2,'xb',{m:R(i/2)+(i%2?12:0),d:spb*.42,v:.9,sty});
+      else if(sty==='walk'){ add(b0,'xb',{m:R(0),d:spb*1.4,v:1,sty}); add(b0+2,'xb',{m:cA(2)!==c?R(2):(FIFTH[c]??R(0)+7),d:spb*.9,v:.8,sty}); add(b0+3.5,'xb',{m:R(3.5),d:spb*.45,v:.7,sty}); }
+      else if(sty==='saw8') for(let i=0;i<8;i++) add(b0+i/2,'xb',{m:R(i/2),d:spb*.42,v:i%2?.7:1,sty});
+      else if(sty==='808'){ const ks=[]; pat(D.k,o=>ks.push(o)); ks.forEach((o,j)=>add(b0+o,'xb',{m:R(o),d:spb*((ks[j+1]??4)-o),v:1,sty})); }
+      else if(sty==='reese'){ if(cA(2)!==c){ add(b0,'xb',{m:R(0),d:spb*1.95,v:1,sty}); add(b0+2,'xb',{m:R(2),d:spb*1.95,v:1,sty}); } else add(b0,'xb',{m:R(0),d:spb*3.95,v:1,sty}); }
+      else if(sty==='wob'){ add(b0,'xb',{m:R(0),d:spb*1.95,v:1,sty}); add(b0+2,'xb',{m:R(2),d:spb*1.95,v:1,sty}); } }
     // 화음
-    if(ty==='I'||ty==='R'||ty==='B') add(b0,'xp',{ms,d:spb*4,v:ty==='R'?1.2:.9});
-    else if(ty==='D'){ add(b0,'xp',{ms,d:spb*4,v:.55}); if(T.duck) [.5,1.5,2.5,3.5].forEach(o=>add(b0+o,'xt',{ms,v:.6})); }
+    const half=cA(2)!==c, pv=ty==='R'?1.2:ty==='D'?.55:.9;
+    if(ty==='I'||ty==='R'||ty==='B'||ty==='D'||ty==='O'){ add(b0,'xp',{ms,d:spb*(half?2:4),v:pv}); if(half) add(b0+2,'xp',{ms:msA(2),d:spb*2,v:pv}); }
+    if(ty==='D' && T.duck) [.5,1.5,2.5,3.5].forEach(o=>add(b0+o,'xt',{ms:msA(o),v:.6}));
     // 리드
-    if(ty==='D'||ty==='R') for(const [b,m,d] of T.hook) if(Math.floor(b/4)===ob%4) add(b0+(b%4),'xl',{m,d:d*spb,v:ty==='R'?.8:1,ty:T.lead});
+    if(ty==='D'||ty==='R') for(const [b,m,d] of T.hook) if(Math.floor(b/4)===lb) add(b0+b-lb*4,'xl',{m,d:d*spb,v:ty==='R'?.8:1,ty:T.lead});
   }
-  if(fin){ const t=(s1-s0)*spb, c=T.prog[((T.map?T.map[T.bars-1]:T.bars)-1)%4]; ev.push({t,k:'xk',v:1,l:1},{t,k:'xcr',v:1.1},{t,k:'xp',ms:voicing(c,null).map(m=>m+12),d:spb*4,v:1.2},{t,k:'xb',m:(ROOT[c]??33),d:spb*3,v:1,sty:'808'}); }
+  if(fin){ const t=(s1-s0)*spb, c=djCl(T,((T.map?T.map[T.bars-1]:T.bars)-1)*4); ev.push({t,k:'xk',v:1,l:1},{t,k:'xcr',v:1.1},{t,k:'xp',ms:voicing(c,null).map(m=>m+12),d:spb*4,v:1.2},{t,k:'xb',m:(ROOT[c]??33),d:spb*3,v:1,sty:'808'}); }
   return ev.sort((a,b)=>a.t-b.t);
 }
 function djTrackChart(s){ // 곡 구성에 맞춘 DJ 악보
@@ -958,7 +1006,7 @@ function start(opt){
     const rp=opt?.replay;
     if(mode==='dj') djBufs(); // 스크래치 소리는 시작 전에 미리 만들어 둠(첫 스크래치에서 멈칫하지 않게)
     // 모드별 믹스: 내가 치는 악기가 가장 또렷하게
-    const MX={drum:[2.0,.62,.7,.9], guitar:[.8,.85,.72,.66], piano:[1.25,.7,.7,.72], tap:[1.3,.85,.7,.72], dj:[.45,.9,.62,.5]}[mode];
+    const MX={drum:[2.0,.62,.7,.9], guitar:[.8,.85,.72,.66], piano:[1.25,.7,.7,.72], tap:[1.3,.85,.7,.72], dj:[.4,.7,.55,.42]}[mode];
     BUS.kit.gain.value=MX[0]; BUS.band.gain.value=MX[1]; BUS.mel.gain.value=MX[2]; master.gain.value=MX[3];
     if(rp) chart=rp.chart;
     const speed = rp ? rp.speed : set.speed;
