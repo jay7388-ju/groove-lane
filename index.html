@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>그루브 레인 드럼·기타·피아노 연습</title>
+<title>그루브 레인 드럼·기타·피아노·DJ 연습</title>
 <meta name="theme-color" content="#0b0a14">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon-64.png">
@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="그루브 레인">
-<meta name="claude:search" content="모바일용 드럼, 기타, 피아노 연습 리듬게임입니다. 드럼과 기타는 세로 화면, 피아노는 가로 화면의 두 옥타브 건반(흰 건반 15, 검은 건반 10)으로 곡 멜로디를 치고 손가락 번호가 나오는 피아노 레슨이 있습니다. 드럼 모드는 크래시, 하이햇, 스네어, 탐, 킥 다섯 줄, 기타 모드는 곡마다 코드 네 줄로 노트가 떨어지고, 기타에는 길게 누르는 노트와 다운 업 스트럼 방향, 코드 운지 그림이 있습니다. 기타는 코드 스트럼 말고 멜로디 태핑 방식도 있어 줄 여섯 개 레인에 프렛 숫자가 적힌 노트를 두드려 한 음씩 멜로디를 칩니다. 녹음한 악기 소리와 밴드 반주, 관객 함성, 속도 조절, 메트로놈, 구간 반복, 틀린 마디 연습, 내 연주 다시 보기를 지원합니다. 작은 별, 환희의 송가, 징글벨, 아리랑, 캉캉, 터키 행진곡 등 저작권이 끝난 명곡 100곡을 입문, 초급, 중급, 고급으로 나눠 담았고 드럼, 기타, 피아노 기본기 레슨을 단계별로 멜로디 반주와 함께 연습하고, 타이밍 보정 기능과 Perfect, Good, Miss 판정과 점수, 콤보, 빠름과 느림 표시가 있고 어두운 무대 조명 분위기입니다. 노트 낙하형 리듬게임, 드럼 연습 앱과 비슷합니다.">
+<meta name="claude:search" content="모바일용 드럼, 기타, 피아노, DJ 연습 리듬게임입니다. DJ 모드는 턴테이블 두 대의 스크래치와 호른, 스탭, 레이저 이펙트 패드를 곡에 맞춰 누릅니다. 드럼과 기타는 세로 화면, 피아노는 가로 화면의 두 옥타브 건반(흰 건반 15, 검은 건반 10)으로 곡 멜로디를 치고 손가락 번호가 나오는 피아노 레슨이 있습니다. 드럼 모드는 크래시, 하이햇, 스네어, 탐, 킥 다섯 줄, 기타 모드는 곡마다 코드 네 줄로 노트가 떨어지고, 기타에는 길게 누르는 노트와 다운 업 스트럼 방향, 코드 운지 그림이 있습니다. 기타는 코드 스트럼 말고 멜로디 태핑 방식도 있어 줄 여섯 개 레인에 프렛 숫자가 적힌 노트를 두드려 한 음씩 멜로디를 칩니다. 녹음한 악기 소리와 밴드 반주, 관객 함성, 속도 조절, 메트로놈, 구간 반복, 틀린 마디 연습, 내 연주 다시 보기를 지원합니다. 작은 별, 환희의 송가, 징글벨, 아리랑, 캉캉, 터키 행진곡 등 저작권이 끝난 명곡 100곡을 입문, 초급, 중급, 고급으로 나눠 담았고 드럼, 기타, 피아노 기본기 레슨을 단계별로 멜로디 반주와 함께 연습하고, 타이밍 보정 기능과 Perfect, Good, Miss 판정과 점수, 콤보, 빠름과 느림 표시가 있고 어두운 무대 조명 분위기입니다. 노트 낙하형 리듬게임, 드럼 연습 앱과 비슷합니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gothic+A1:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -36,7 +36,7 @@ html,body{overscroll-behavior:none}
 #fs{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid #ffffff30;background:#ffffff10;color:var(--ink);font-size:18px}
 #fs[hidden]{display:none}
 #install{word-break:keep-all;display:flex;gap:10px;align-items:center;justify-content:space-between;width:100%;padding:10px 14px;border-radius:14px;background:#3fe0d01a;border:1px solid #3fe0d055;font-size:14px;text-align:start}#install[hidden]{display:none}#install button{flex:none;min-height:40px;padding:0 14px;border:0;border-radius:20px;background:#3fe0d0;color:#0b0a14;font:800 14px "Gothic A1"}
-.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;width:100%;padding:4px;border-radius:14px;background:#ffffff10}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);width:100%;padding:4px;border-radius:14px;background:#ffffff10}
 .tabs button{min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--dim);font:800 15px "Gothic A1"}
 .tabs button[aria-selected=true]{background:var(--ink);color:#140f2a}
 .list{width:100%;display:grid;gap:8px;max-height:min(46vh,420px);overflow-y:auto;padding:2px;touch-action:pan-y;overscroll-behavior:contain}
@@ -97,7 +97,7 @@ button:focus-visible{outline:3px solid #3fe0d0;outline-offset:3px}
 @media (orientation:landscape) and (max-height:500px) and (pointer:coarse){body.playing #rotate{display:grid;place-items:center;position:fixed;inset:0;z-index:99;background:#0b0a14ee;color:#f4f1ff;font:22px "Black Han Sans",sans-serif}}
 body.piano #rotate{display:none!important}
 #rotP{position:fixed;inset:0;z-index:98;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#0b0a14f2;color:#f4f1ff;text-align:center;padding:24px}
-#rotP[hidden]{display:none}
+#rotP[hidden],#gStyle[hidden]{display:none}
 #rotP b{font:26px "Black Han Sans",sans-serif}
 #rotP .ph{width:60px;height:100px;border:4px solid #f4f1ff;border-radius:12px;animation:rotp 1.6s ease-in-out infinite}
 @keyframes rotp{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
@@ -163,6 +163,13 @@ select{font:16px "Gothic A1";min-height:44px;padding:0 10px;border-radius:10px;b
       <g stroke="#f4f1ff" stroke-width="1.2" opacity=".85"><path d="M56 66H250M56 70H250M56 74H250M56 78H250"/></g>
     </g>
   </svg>
+  <svg class="kit" id="kitDj" viewBox="0 0 260 150" aria-hidden="true" hidden>
+    <rect x="6" y="28" width="248" height="104" rx="12" fill="#2a1f4a"/>
+    <circle cx="62" cy="80" r="42" fill="#120d26"/><circle cx="62" cy="80" r="30" fill="#1d1638" stroke="#3a3060" stroke-width="2"/><circle cx="62" cy="80" r="11" fill="#3fe0d0"/>
+    <circle cx="198" cy="80" r="42" fill="#120d26"/><circle cx="198" cy="80" r="30" fill="#1d1638" stroke="#3a3060" stroke-width="2"/><circle cx="198" cy="80" r="11" fill="#ff5a8a"/>
+    <rect x="112" y="44" width="16" height="16" rx="3" fill="#ff6b2c"/><rect x="132" y="44" width="16" height="16" rx="3" fill="#f5e663"/><rect x="122" y="64" width="16" height="16" rx="3" fill="#b98cff"/>
+    <rect x="108" y="104" width="44" height="6" rx="3" fill="#6b6890"/><rect x="124" y="98" width="12" height="18" rx="3" fill="#f4f1ff"/>
+  </svg>
   <svg class="kit" id="kitPiano" viewBox="0 0 260 150" aria-hidden="true" hidden>
     <rect x="10" y="30" width="240" height="100" rx="10" fill="#2a1f4a"/><rect x="18" y="38" width="224" height="16" rx="4" fill="#b98cff"/>
     <g fill="#f4f1ff"><rect x="20" y="60" width="20" height="64" rx="3"/><rect x="42" y="60" width="20" height="64" rx="3"/><rect x="64" y="60" width="20" height="64" rx="3"/><rect x="86" y="60" width="20" height="64" rx="3"/><rect x="108" y="60" width="20" height="64" rx="3"/><rect x="130" y="60" width="20" height="64" rx="3"/><rect x="152" y="60" width="20" height="64" rx="3"/><rect x="174" y="60" width="20" height="64" rx="3"/><rect x="196" y="60" width="20" height="64" rx="3"/><rect x="218" y="60" width="20" height="64" rx="3"/></g>
@@ -177,6 +184,7 @@ select{font:16px "Gothic A1";min-height:44px;padding:0 10px;border-radius:10px;b
     <button id="mDrum" role="tab" aria-selected="true">드럼</button>
     <button id="mGuitar" role="tab" aria-selected="false">기타</button>
     <button id="mPiano" role="tab" aria-selected="false">피아노</button>
+    <button id="mDj" role="tab" aria-selected="false">DJ</button>
   </div>
   <div class="row" id="gStyle" role="group" aria-label="기타 치는 방식" hidden>
     <button class="sp" id="gStrum" aria-pressed="true">코드 스트럼</button>
@@ -299,6 +307,27 @@ function tapChart(s){ // 곡 멜로디를 기타 1~5프렛 자리 위주로 줄�
   return {notes};
 }
 const tf=(b,str,fr,d)=>[b,TSTR[6-str],d||0,'r'+fr]; // 줄 번호(1~6), 프렛
+// DJ: 두 턴테이블 스크래치 + 이펙트 패드 셋
+MODES.dj={help:'왼쪽과 오른쪽 끝 레인은 턴테이블 A, B예요. 노트가 오면 판을 문질러 스크래치를 해요. 화살표 방향(아래, 위)으로 쓸면 보너스 점수가 붙고, 그냥 눌러도 판정은 돼요. 가운데 세 레인은 이펙트 패드예요. 호른은 큰 구간의 시작, 스탭은 화음이 바뀌는 곳, 레이저는 구간이 끝나는 곳에서 울려요. 놓치면 음악이 잠깐 끊겨요. 키보드는 S D F J K.',
+  lanes:[{id:'scrA',name:'A 스크래치',key:'s',color:'#3fe0d0'},{id:'horn',name:'호른',key:'d',color:'#ff6b2c'},{id:'stab',name:'스탭',key:'f',color:'#f5e663'},{id:'laser',name:'레이저',key:'j',color:'#b98cff'},{id:'scrB',name:'B 스크래치',key:'k',color:'#ff5a8a'}]};
+const DJL=MODES.dj.lanes.map(l=>l.id);
+function djChart(s){ // 곡의 마디, 화음, 연주 단계로 DJ 악보를 만듦
+  const bpb=s.beatsPerBar, g=s.grade||1, lv=g<=3?0:g<=7?1:g<=11?2:3, N=[], ch=s.chords||[], seen=new Set();
+  const add=(b,l,f='')=>{ const k=b.toFixed(3)+l; if(seen.has(k)) return; seen.add(k); N.push([b,DJL.indexOf(l),0,f]); };
+  for(let bar=0;bar<s.bars;bar++){ const b0=bar*bpb, last=bar===s.bars-1;
+    if(bar%8===0) add(b0,'horn','a');
+    for(const [x,c] of ch) if(x>=b0+.5 && x<b0+bpb && x%1===0 && lv>=1) add(x,'stab');
+    if(bar%4===3 && !last) add(b0+bpb-1,'laser');
+    const side=(bar>>1)%2? 'scrB':'scrA';
+    if(bpb===3){ add(b0+1,side); if(lv>=1) add(b0+2,side,'u'); if(lv>=2) add(b0+1.5,side,'u'); if(lv>=3) add(b0+2.5,side); }
+    else { const P = lv===0 ? [[1,''],[3,'']] : lv===1 ? [[1,''],[1.5,'u'],[3,''],[3.5,'u']]
+        : lv===2 ? [[.5,'u'],[1,''],[1.5,'u'],[2.5,'u'],[3,''],[3.5,'u']] : [[.5,'u'],[1,''],[1.25,'u'],[1.5,''],[2.5,'u'],[3,''],[3.25,'u'],[3.5,'']];
+      for(const [o,f] of P){ if(bar%4===3 && o>=bpb-1) continue; add(b0+o, lv>=2 && o>=2 ? (side==='scrA'?'scrB':'scrA') : side, f); }
+      if(lv>=2 && bar%8!==0 && bar%2===0) add(b0,'stab'); }
+  }
+  add(s.bars*bpb,'horn','a');
+  return N.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+}
 // 피아노: 가로 화면 두 옥타브(흰 건반 15, 검은 건반 10). 레인 id는 음 이름(C4, C#4 ...)
 MODES.piano={help:'휴대폰을 가로로 돌려서 해요. 노트가 떨어지는 건반을 판정선에서 눌러요. 꼬리가 달린 노트는 꼬리가 끝날 때까지 누르고 있어요. 흰 건반 노트는 도레미 색깔, 검은 건반 노트는 은색이에요. 레슨 노트의 숫자는 손가락 번호(엄지 1 ~ 새끼 5)예요. 반주는 드럼, 베이스, 통기타가 해 줘요.'};
 const PN=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'], SOL=['도','도#','레','레#','미','파','파#','솔','솔#','라','라#','시'];
@@ -371,6 +400,17 @@ LESSONS.piano=[
     [[pf(0,'E4',0,1),pf(1,'G4',0,2),pf(2,'G#4',0,3),pf(3,'A4',0,4)],[pf(0,'G#4',0,3),pf(1,'G4',0,2),pf(2,'E4',1.7,1)]],4),
   LV('점음표 리듬','"따안-따" 점4분음표(한 박 반)와 8분음표(반 박)를 이어 쳐요. 길게 누르는 음을 충분히 기다리는 게 요령이에요.',72,4,
     [[pf(0,'C4',1.2,1),pf(1.5,'D4',0,2),pf(2,'E4',1.2,3),pf(3.5,'F4',0,4)],[pf(0,'G4',1.2,5),pf(1.5,'E4',0,3),pf(2,'C4',1.7,1)]],4)];
+const dj=(b,l,f)=>[b,l,0,f||''];
+LESSONS.dj=[
+  LV('패드로 박자 타기','가운데 스탭 패드를 한 박에 한 번씩 눌러요. 음악의 쿵 소리(킥)에 손가락을 맞춰요.',90,4,[[0,1,2,3].map(b=>dj(b,'stab'))],4),
+  LV('베이비 스크래치','턴테이블 A를 아래로 쓸고(↓), 다음엔 위로 쓸어요(↑). 판을 앞으로 밀었다 뒤로 당기는 가장 기본 스크래치예요.',85,4,[[dj(1,'scrA'),dj(1.5,'scrA','u'),dj(3,'scrA'),dj(3.5,'scrA','u')]],4),
+  LV('양손 스크래치','앞 두 박은 A, 뒤 두 박은 B를 문질러요. 두 손을 번갈아 쓰는 연습이에요.',85,4,[[dj(0,'scrA'),dj(.5,'scrA','u'),dj(1,'scrA'),dj(1.5,'scrA','u'),dj(2,'scrB'),dj(2.5,'scrB','u'),dj(3,'scrB'),dj(3.5,'scrB','u')]],4),
+  LV('호른과 레이저','네 마디 구간의 첫 박엔 호른, 마지막 박엔 레이저를 눌러요. DJ는 구간이 바뀌는 순간을 알려 주는 사람이에요.',95,4,[[dj(0,'horn','a'),dj(2,'stab')],[dj(0,'stab'),dj(2,'stab')],[dj(0,'stab'),dj(2,'stab')],[dj(0,'stab'),dj(3,'laser')]],2),
+  LV('엇박 스크래치','"그리고" 자리에서만 위로 스크래치해요. 박과 박 사이를 느끼면 그루브가 살아나요.',90,4,[[dj(.5,'scrA','u'),dj(1.5,'scrA','u'),dj(2.5,'scrB','u'),dj(3.5,'scrB','u'),dj(0,'stab')]],4),
+  LV('나만의 루틴','호른으로 시작해서 스크래치, 스탭, 레이저를 모두 섞어요. 실제 DJ 공연처럼 한 바퀴 돌려 보세요.',95,4,
+    [[dj(0,'horn','a'),dj(1,'scrA'),dj(1.5,'scrA','u'),dj(3,'scrB'),dj(3.5,'scrB','u')],[dj(0,'stab'),dj(1,'scrA'),dj(2,'stab'),dj(3,'scrB'),dj(3.5,'scrB','u')],
+     [dj(.5,'scrA','u'),dj(1,'scrA'),dj(1.5,'scrA','u'),dj(2.5,'scrB','u'),dj(3,'scrB')],[dj(0,'stab'),dj(1,'scrA'),dj(2,'scrB'),dj(3,'laser')]],2)];
+for(const L of LESSONS.dj){ L.rep=Math.max(L.rep,Math.ceil(16/L.pat.length),Math.ceil(45*L.bpm/60/L.beatsPerBar/L.pat.length)); L.bars=L.pat.length*L.rep; }
 LESSONS.tap=[
   LV('개방현 여섯 줄','왼손은 아무것도 누르지 않고(0) 6번줄부터 1번줄까지 한 줄씩 두드려요. "미 라 레 솔 시 미" 줄 이름을 소리 내어 말하면서 쳐 보세요.',70,4,
     [[tf(0,6,0),tf(1,5,0),tf(2,4,0),tf(3,3,0)],[tf(0,2,0),tf(1,1,0,1.7),tf(2.5,2,0)]],4),
@@ -389,13 +429,14 @@ LESSONS.tap=[
 for(const L of [...LESSONS.tap]){ L.rep=Math.max(L.rep,Math.ceil(16/L.pat.length),Math.ceil(45*L.bpm/60/L.beatsPerBar/L.pat.length)); L.bars=L.pat.length*L.rep; }
 for(const L of LESSONS.piano){ L.rep=Math.max(L.rep,Math.ceil(16/L.pat.length),Math.ceil(45*L.bpm/60/L.beatsPerBar/L.pat.length)); L.bars=L.pat.length*L.rep; }
 function lessonChart(m,i){
-  const L=LESSONS[m][i], lanes=m==='drum'?['kick','snare','hihat','tom','crash']:m==='piano'?pianoLanes(60).map(x=>x.id):m==='tap'?TSTR:['C','Am','F','G'];
+  const L=LESSONS[m][i], lanes=m==='drum'?['kick','snare','hihat','tom','crash']:m==='piano'?pianoLanes(60).map(x=>x.id):m==='tap'?TSTR:m==='dj'?DJL:['C','Am','F','G'];
   const notes=[];
   // 쌓아 가기: 손발을 함께 쓰는 한 마디 리듬은 처음 4마디를 뼈대(킥·스네어)만 치고, 그다음 전체를 쳐요
   const flat=L.pat.flat(), build = m==='drum' && i>=2 && L.pat.length===1 && flat.some(([,l])=>l==='hihat') && flat.some(([,l])=>l==='kick'||l==='snare') ? 4 : 0;
   for(let r=0;r<L.rep;r++) L.pat.forEach((bar,k)=>bar.forEach(([b,l,d,f])=>{ const bi=r*L.pat.length+k;
     if(bi<build && l!=='kick' && l!=='snare') return;
     notes.push([bi*L.beatsPerBar+b, lanes.indexOf(l), d||0, f??(m==='guitar'&&!d&&b%1===.5?'u':'')]); }));
+  if(m==='dj'){ notes.sort((a,b)=>a[0]-b[0]); return {...L, level:'L'+(i+1), desc:'기본기 레슨', lanes, notes, melody:[], lesson:true, build:0, phases:[[0,'시작 · 음악의 쿵 소리에 맞춰요']]}; }
   if(m==='tap'){ notes.sort((a,b)=>a[0]-b[0]); return {...L, level:'L'+(i+1), desc:'기본기 레슨', lanes, notes, melody:[], lesson:true, build:0, phases:[[0,'시작 · 숫자는 누를 프렛이에요']]}; }
   if(m==='piano'){ notes.sort((a,b)=>a[0]-b[0]); return {...L, level:'L'+(i+1), desc:'기본기 레슨', lanes, notes, melody:[], lesson:true, build:0, phases:[[0,'시작 · 손가락 번호를 보고 쳐요']], pbase:60}; }
   notes.push([L.bars*L.beatsPerBar, 0, m==='drum'?0:2, 'a']);
@@ -407,6 +448,7 @@ function buildChart(m, i, kind='song'){
   if(kind==='lesson') return lessonChart(m,i);
   const s=SONGS[i];
   if(m==='drum') return {...s, lanes:['kick','snare','hihat','tom','crash'], notes:s.drum};
+  if(m==='dj') return {...s, lanes:DJL, notes:djChart(s)};
   if(m==='tap') return {...s, lanes:TSTR, notes:tapChart(s).notes};
   if(m==='piano'){ const pc=pianoChart(s); return {...s, lanes:pianoLanes(pc.pbase).map(x=>x.id), notes:pc.notes, pbase:pc.pbase}; }
   return {...s, lanes:s.guitar.lanes, notes:s.guitar.notes};
@@ -414,7 +456,7 @@ function buildChart(m, i, kind='song'){
 let mode='drum', chart=null, LANES=MODES.drum.lanes, COL={}, NL=5;
 function setMode(m, idx=0, kind='song'){
   mode=MODES[m]?m:'drum'; const max=(kind==='lesson'?LESSONS[mode]:SONGS).length-1; chart=buildChart(mode, Math.min(max,Math.max(0,idx|0)), kind);
-  LANES = mode==='drum' ? MODES.drum.lanes : mode==='tap' ? MODES.tap.lanes : mode==='piano' ? pianoLanes(chart.pbase) : chart.lanes.map((c,i)=>({id:c, name:c, key:'dfjk'[i], color:GCOL[i], f:CHORDS[c]}));
+  LANES = mode==='drum' ? MODES.drum.lanes : mode==='dj' ? MODES.dj.lanes : mode==='tap' ? MODES.tap.lanes : mode==='piano' ? pianoLanes(chart.pbase) : chart.lanes.map((c,i)=>({id:c, name:c, key:'dfjk'[i], color:GCOL[i], f:CHORDS[c]}));
   COL={}; LANES.forEach((l,i)=>COL[l.id]=i); NL=LANES.length;
 }
 setMode('drum',0);
@@ -423,7 +465,7 @@ const $ = id => document.getElementById(id);
 const cv = $('game'); let cx = cv.getContext('2d');
 let W=0,H=0,dpr=1;
 let actx=null, master=null, noiseBuf=null;
-const set = {mode:'drum', kind:'song', songD:0, songG:0, lessonD:0, lessonG:0, offset:0,  melody:true, band:true, vib:true, crowd:true, v:3, grp:'all', tD:'', tG:'', tP:'', songP:0, lessonP:0, tT:'', songT:0, lessonT:0, gtap:false, speed:100, metro:true, loop:false, from:1, to:16};
+const set = {mode:'drum', kind:'song', songD:0, songG:0, lessonD:0, lessonG:0, offset:0,  melody:true, band:true, vib:true, crowd:true, v:3, grp:'all', tD:'', tG:'', tP:'', songP:0, lessonP:0, tT:'', songT:0, lessonT:0, tJ:'', songJ:0, lessonJ:0, gtap:false, speed:100, metro:true, loop:false, from:1, to:16};
 let BEST={}; try{BEST=JSON.parse(localStorage.getItem('groove-best')||'{}')||{};}catch(_){}
 // 예전(15곡) 기록은 단계 번호로 저장됐음 -> 곡 이름으로 옮김
 const OLD15=['작은 별','메리의 어린 양','환희의 송가','런던 다리','성자의 행진','징글벨','오 수재너','어메이징 그레이스','아리랑','캐논','그린슬리브스','엘리제를 위하여','캉캉','윌리엄 텔 서곡','터키 행진곡'];
@@ -546,6 +588,31 @@ function strum(lane,t,dir='d',vol=1){
   LANES[lane].f.forEach((fr,i)=>{ const s=actx.createBufferSource(); s.buffer=ks(fr); s.connect(f); s.start(t+i*.012); });
   return g2;
 }
+let djB=null, xf=0; // 스크래치용 "아" 소리(포먼트 합성), 앞뒤 두 방향
+function djBufs(){ if(djB) return djB; const sr=actx.sampleRate, n=Math.floor(sr*.7), a=new Float32Array(n);
+  const F=[[750,90,1],[1150,110,.55],[2700,160,.25]], f0=190;
+  for(let h=1;h*f0<5000;h++){ const fh=h*f0; let amp=0; for(const [fc,bw,g] of F) amp+=g/(1+((fh-fc)/bw)**2); amp/=h**.3; const ph=Math.random()*6.28;
+    for(let i=0;i<n;i++) a[i]+=amp*Math.sin(6.2832*fh*i/sr*(1+.01*Math.sin(i/sr*30))+ph); }
+  let pk=0; for(let i=0;i<n;i++){ const e=Math.min(1,i/(sr*.01))*Math.min(1,(n-i)/(sr*.08)); a[i]*=e; pk=Math.max(pk,Math.abs(a[i])); }
+  for(let i=0;i<n;i++) a[i]/=pk; const fw=actx.createBuffer(1,n,sr); fw.copyToChannel(a,0); const rv=actx.createBuffer(1,n,sr); rv.copyToChannel(a.slice().reverse(),0);
+  djB={fw,rv}; return djB; }
+function scratch(t,up,vol,dest){ const B=djBufs(), s=actx.createBufferSource(); s.buffer=up?B.rv:B.fw;
+  const r=s.playbackRate; r.setValueAtTime(.05,t); r.linearRampToValueAtTime(1.9,t+.05); r.linearRampToValueAtTime(.9,t+.11); r.linearRampToValueAtTime(.02,t+.17);
+  const hp=actx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=280; const g=actx.createGain(); g.gain.setValueAtTime(vol,t); g.gain.setTargetAtTime(0,t+.16,.02);
+  s.connect(hp); hp.connect(g); g.connect(dest); if(verbIn){ const sg=actx.createGain(); sg.gain.value=.08; g.connect(sg); sg.connect(verbIn); }
+  s.start(t, up?.25:.05); s.stop(t+.3); noise(t,.12,'bandpass',3500,.05*vol); return g; }
+function airhorn(t,vol,dest){ const g=actx.createGain(), bp=actx.createBiquadFilter(), ws=actx.createWaveShaper(), cur=new Float32Array(256);
+  for(let i=0;i<256;i++){ const x=i/128-1; cur[i]=Math.tanh(x*3); } ws.curve=cur; bp.type='bandpass'; bp.frequency.value=1100; bp.Q.value=.7;
+  ws.connect(bp); bp.connect(g); g.connect(dest); if(verbIn){ const sg=actx.createGain(); sg.gain.value=.25; g.connect(sg); sg.connect(verbIn); }
+  [[0,.09],[.12,.09],[.24,.4]].forEach(([o,d])=>{ for(const f of [466,470,698]){ const os=actx.createOscillator(); os.type='sawtooth'; os.frequency.setValueAtTime(f,t+o); os.frequency.linearRampToValueAtTime(f*.94,t+o+d); const og=actx.createGain(); og.gain.setValueAtTime(0,t+o); og.gain.linearRampToValueAtTime(.22,t+o+.01); og.gain.setValueAtTime(.22,t+o+d-.02); og.gain.linearRampToValueAtTime(0,t+o+d); os.connect(og); og.connect(ws); os.start(t+o); os.stop(t+o+d+.02); } });
+  g.gain.value=vol*.5; return g; }
+function laser(t,vol,dest){ const o=actx.createOscillator(), g=actx.createGain(), d=actx.createDelay(), fb=actx.createGain(); o.type='square';
+  o.frequency.setValueAtTime(2400,t); o.frequency.exponentialRampToValueAtTime(140,t+.28); g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.16*vol,t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+.3);
+  const lp=actx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=3000; o.connect(lp); lp.connect(g); g.connect(dest); d.delayTime.value=.12; fb.gain.value=.35; g.connect(d); d.connect(fb); fb.connect(d); fb.connect(dest);
+  o.start(t); o.stop(t+.32); return g; }
+function djChordAt(){ if(!st||!chart.chords) return 'C'; const t=Math.max(0,now()-st.off), b=((t%st.secLen)/st.spb)+(st.a-1)*st.bpb; let c='C'; for(const [x,n] of chart.chords){ if(x<=b+.25) c=n; else break; } return c; }
+function djStab(t,vol,dest){ const c=djChordAt(); voicing(c,null).forEach((m,i)=>piano(m+12,t+i*.004,.22,.32*vol,dest,.3)); play('rim',t,.55*vol,dest); }
+function djMiss(){ if(!actx||mode!=='dj') return; const t=actx.currentTime, g=BUS.band.gain, v=g.value; g.cancelScheduledValues(t); g.setValueAtTime(v*.35,t); g.linearRampToValueAtTime(v,t+.3); }
 function tapKey(m){ const k=Math.min(79,Math.max(40,40+3*Math.round((m-40)/3))); return [k, 2**((m-k)/12)]; }
 function pianoKey(m){ const k=Math.min(84,Math.max(36,36+3*Math.round((m-36)/3))); return [k, 2**((m-k)/12)]; }
 function piano(m,t,len,vol,bus,send=.2){
@@ -682,12 +749,13 @@ function backing(s0,s1,spb,bpb,fin){
       if(feel==='waltz'){
         D(0,'kick',1); D(1,'snare',.7); D(2,'snare',.7); for(let i=0;i<6;i++) D(i/2,'hihat',i%2?.45:.8);
       } else {
-        const K = feel==='ballad' ? [0,2,2.5] : feel==='pop' ? [0,1.5,2,2.75] : [0,1.5,2,3.5];
+        const K = mode==='dj' && feel!=='ballad' ? [0,1,2,3] : feel==='ballad' ? [0,2,2.5] : feel==='pop' ? [0,1.5,2,2.75] : [0,1.5,2,3.5];
         for(const k of K) D(k,'kick',k%1?.75:1);
         D(1,'snare',1); D(3,'snare',1);
         if(feel!=='ballad') D(3.75,'snare',.45);
         const hat = feel==='drive' ? 'ride' : 'hihat';
-        for(let i=0;i<8;i++) if(!(phrase4 && i>=6)) D(i/2,hat,i%2?.5:.85);
+        if(mode==='dj' && feel!=='ballad'){ for(let i=0;i<4;i++){ D(i,'hihat',.55); if(!(phrase4 && i===3)) D(i+.5,'ohat',.5); } }
+        else for(let i=0;i<8;i++) if(!(phrase4 && i>=6)) D(i/2,hat,i%2?.5:.85);
         if(feel==='pop' && bar%2===1) { D(3.5,'ohat',.7); }
       }
       // 필인: 4마디마다 작게, 8마디마다 크게
@@ -734,7 +802,7 @@ function start(opt){
       opt={replay:{chart, speed:set.speed, a:1, b:nb, loop:false, offset:0, ev:[], demo:true}}; }
     const rp=opt?.replay;
     // 모드별 믹스: 내가 치는 악기가 가장 또렷하게
-    const MX={drum:[2.0,.62,.7,.9], guitar:[.8,.85,.72,.66], piano:[1.25,.7,.7,.72], tap:[1.3,.85,.7,.72]}[mode];
+    const MX={drum:[2.0,.62,.7,.9], guitar:[.8,.85,.72,.66], piano:[1.25,.7,.7,.72], tap:[1.3,.85,.7,.72], dj:[.45,.9,.62,.5]}[mode];
     BUS.kit.gain.value=MX[0]; BUS.band.gain.value=MX[1]; BUS.mel.gain.value=MX[2]; master.gain.value=MX[3];
     if(rp) chart=rp.chart;
     const speed = rp ? rp.speed : set.speed;
@@ -746,7 +814,7 @@ function start(opt){
     const base = sectionNotes(spb,bpb,a,b,!LOOP && lastBar);
     const secLen = (b-a+1)*bpb*spb;
     notes = base.map(n=>({...n}));
-    if(rp?.demo && !rp.ev.length){ for(const n of base){ rp.ev.push([n.t,n.lane,1],[n.t+(n.dur>0?n.dur+.02:mode==='piano'||mode==='tap'?Math.min(.4,spb*.85):.07),n.lane,0]); if(mode==='guitar') rp.ev.push([n.t+.02,n.lane,2,n.f.includes('u')?'u':'d']); } rp.ev.sort((x,y)=>x[0]-y[0]); }
+    if(rp?.demo && !rp.ev.length){ for(const n of base){ rp.ev.push([n.t,n.lane,1],[n.t+(n.dur>0?n.dur+.02:mode==='piano'||mode==='tap'?Math.min(.4,spb*.85):.07),n.lane,0]); if(mode==='guitar'||(mode==='dj'&&DJL[n.lane]?.startsWith('scr'))) rp.ev.push([n.t+.02,n.lane,2,n.f.includes('u')?'u':'d']); } rp.ev.sort((x,y)=>x[0]-y[0]); }
     const s0=(a-1)*bpb, s1=b*bpb;
     const mel = chart.melody.filter(([x])=>x>=s0-.001 && (x<s1-.001 || (!LOOP && lastBar && x<s1+.001))).map(([x,m,d])=>({t:(x-s0)*spb, m, d:d*spb}));
     const tailEnd = Math.max(0,...base.map(n=>n.t+n.dur));
@@ -798,7 +866,7 @@ function finish(){
   $('ravg').textContent=(avg>0?'+':'')+avg.toFixed(0)+'ms';
   const hits=st.early+st.late||1, ep=Math.round(st.early/hits*100);
   const tip = Math.abs(avg)<12 ? '박자가 아주 안정적이에요.' : avg<0 ? '전체적으로 조금 빨리 치는 편이에요. 한 박자 기다린다는 느낌으로 쳐 보세요.' : '전체적으로 조금 늦게 치는 편이에요. 노트가 판정선에 닿기 직전에 준비하세요.';
-  const dn=st.dirOK+st.dirBad, dtip = mode==='guitar' ? (dn ? ` 스트럼 방향은 ${dn}번 중 ${st.dirOK}번 맞았어요.` : ' 다음엔 화살표 방향으로 쓸어 쳐 보세요.') : '';
+  const dn=st.dirOK+st.dirBad, dtip = mode==='dj' ? (dn ? ` 스크래치 방향은 ${dn}번 중 ${st.dirOK}번 맞았어요.` : ' 다음엔 화살표 방향으로 판을 쓸어 보세요.') : mode==='guitar' ? (dn ? ` 스트럼 방향은 ${dn}번 중 ${st.dirOK}번 맞았어요.` : ' 다음엔 화살표 방향으로 쓸어 쳐 보세요.') : '';
   $('tbar').innerHTML = `빠름 ${ep}% · 느림 ${100-ep}%<div class="bar"><i style="width:${ep}%;background:#3fe0d0"></i><i style="width:${100-ep}%;background:#ff6b2c"></i></div><p class="help" style="margin-top:8px">${tip}${dtip}</p>`;
   let msg=''; $('nextSpd').hidden=true;
   // 악기별 조언
@@ -853,7 +921,7 @@ function updHud(){
 function judge(kind, n, dt, tail){
   if(!tail) barStat(n,kind);
   if(n && !tail && st.ls){ const v=st.ls[n.lane]||(st.ls[n.lane]={n:0,m:0,e:0,l:0}); v.n++; if(kind==='miss') v.m++; else if(dt<-.025) v.e++; else if(dt>.025) v.l++; }
-  if(kind==='miss'){ st.m++; if(st.combo>=10) st.hype*=.5; st.combo=0; crowdLevel(st.hype); }
+  if(kind==='miss'){ st.m++; if(!tail) djMiss(); if(st.combo>=10) st.hype*=.5; st.combo=0; crowdLevel(st.hype); }
   else{
     st.combo++; st.max=Math.max(st.max,st.combo);
     const mult = 1 + Math.min(Math.floor(st.combo/10),4)*.25;
@@ -890,6 +958,10 @@ function hitLane(i, at){
   const f=best?best.f:'', vol=f.includes('a')?1.3:f.includes('g')?.45:1;
   if(mode==='piano'){ mute(i,.03); const L=LANES[i], [k,rate]=pianoKey(L.m), v=smp('p_'+k,when,.62*vol*hum(.05),rate,BUS.kit,.22);
     if(v){ voice[i]=v.g; v.s.stop(when+4); } if(at===undefined) vib(10); }
+  else if(mode==='dj'){ const id=LANES[i].id;
+    if(id.startsWith('scr')){ scratch(when,f.includes('u'),.9*vol,BUS.kit); xf=id==='scrA'?-1:1; }
+    else if(id==='horn') airhorn(when,vol,BUS.kit); else if(id==='laser') laser(when,vol,BUS.kit); else djStab(when,vol,BUS.kit);
+    if(at===undefined) vib(id.startsWith('scr')?10:id==='horn'?30:16); }
   else if(mode==='tap'){ let fr=+(/r(\d+)/.exec(f)||[])[1];
     if(isNaN(fr)){ fr=0; if(running){ const t=raw-st.off; for(const n of notes){ if(n.lane===i && !n.hit && n.t>t-.1){ if(n.t<t+.6) fr=+(/r(\d+)/.exec(n.f)||[0,0])[1]; break; } } } }
     mute(i,.02); const [k,rate]=tapKey(TOPEN[i]+fr), v=smp('t_'+k,when,.75*vol*hum(.05),rate,BUS.kit,.16);
@@ -1007,6 +1079,32 @@ function drawKit(g,lw,tnow){
     lbl(LANES[i].name, x, bot-22, c); }
 }
 const STR=[{w:1,c:'#e8e6f2'},{w:1.3,c:'#e8e6f2'},{w:1.7,c:'#e8e6f2'},{w:2.2,c:'#d9b25a'},{w:2.7,c:'#d9b25a'},{w:3.2,c:'#d9b25a'}];
+function drawDJ(g,lw,tnow){ // 턴테이블 두 대 + 가운데 믹서(패드 셋, 크로스페이더)
+  const top=g.hit+16, bot=H, area=bot-top, yc=top+area*.46, R0=Math.min(area*.38,W*.13,64);
+  const xs=[0,1,2,3,4].map(i=>(laneX(i,yc,g)+laneX(i+1,yc,g))/2);
+  cx.fillStyle='#1a1430'; cx.beginPath(); cx.roundRect(4,top-4,W-8,area-6,16); cx.fill(); cx.strokeStyle='#ffffff18'; cx.lineWidth=1.5; cx.stroke();
+  const spin=st&&running?tnow/1000*(bpm/60)*Math.PI*.9:0;
+  [[0,Math.max(R0+8,xs[0]+8)],[4,Math.min(W-R0-8,xs[4]-8)]].forEach(([i,x])=>{ const c=LANES[i].color, a=(tnow-pressed[i])/1000, sc=a>=0&&a<.25&&!RM.matches?Math.sin(a/.25*Math.PI)*.9*(i?1:-1):0;
+    cx.fillStyle='#0b0814'; cx.beginPath(); cx.arc(x,yc,R0+6,0,7); cx.fill();
+    cx.fillStyle='#16121f'; cx.beginPath(); cx.arc(x,yc,R0,0,7); cx.fill();
+    cx.strokeStyle='#ffffff12'; cx.lineWidth=1; for(let k=3;k<9;k++){ cx.beginPath(); cx.arc(x,yc,R0*k/9.5,0,7); cx.stroke(); }
+    const ang=spin+sc; cx.strokeStyle='#ffffff40'; cx.lineWidth=2; cx.beginPath(); cx.arc(x,yc,R0*.75,ang,ang+.7); cx.stroke();
+    cx.fillStyle=c; cx.beginPath(); cx.arc(x,yc,R0*.28,0,7); cx.fill();
+    cx.fillStyle='#0b0814'; cx.beginPath(); cx.arc(x+Math.cos(ang)*R0*.16,yc+Math.sin(ang)*R0*.16,R0*.05,0,7); cx.fill();
+    if(a>=0 && a<.3){ cx.strokeStyle=c; cx.globalAlpha=1-a/.3; cx.lineWidth=4; cx.shadowColor=c; cx.shadowBlur=18; cx.beginPath(); cx.arc(x,yc,R0+3,0,7); cx.stroke(); cx.shadowBlur=0; cx.globalAlpha=1; }
+    lbl(i?'B':'A', x, yc+R0+18>bot-6?bot-10:yc+R0+16, c); });
+  // 패드
+  const pw=Math.min((W-4*R0-60)/3.4,56), py=top+area*.18;
+  for(let i=1;i<=3;i++){ const x=W/2+(i-2)*(pw+8), c=LANES[i].color, down=held[i]>0||tnow-pressed[i]<120;
+    cx.fillStyle=down?c:c+'33'; cx.shadowColor=c; cx.shadowBlur=down?22:0; cx.beginPath(); cx.roundRect(x-pw/2,py,pw,pw*.8,10); cx.fill(); cx.shadowBlur=0;
+    cx.strokeStyle=c; cx.lineWidth=2; cx.stroke(); cx.fillStyle=down?'#120d26':'#f4f1ff'; cx.font='800 12px "Gothic A1",sans-serif'; cx.textAlign='center'; cx.fillText(LANES[i].name,x,py+pw*.48); }
+  // 크로스페이더: 마지막 스크래치 쪽으로 미끄러짐
+  const fy=py+pw*.8+Math.min(28,area*.12), fx0=W/2-pw*1.4, fx1=W/2+pw*1.4; xfv+=(xf-xfv)*.12;
+  cx.fillStyle='#6b6890'; cx.beginPath(); cx.roundRect(fx0,fy-3,fx1-fx0,6,3); cx.fill();
+  const kx=(fx0+fx1)/2+xfv*(fx1-fx0)*.4; cx.fillStyle='#f4f1ff'; cx.beginPath(); cx.roundRect(kx-9,fy-12,18,24,4); cx.fill();
+  cx.fillStyle='#b9b3d6'; cx.font='700 10px "Gothic A1",sans-serif'; cx.fillText('크로스페이더',(fx0+fx1)/2,fy+26);
+}
+let xfv=0;
 function drawNeck(g,lw,tnow){ // 기타 넥을 위에서 본 모습: 줄 6개가 레인과 이어짐
   const top=g.hit+16, bot=H, yf=[0,.2,.38,.54,.68,.8,.9];
   const l0=laneX(0,top,g)-6, l1=laneX(NL,top,g)+6, b0=laneX(0,bot,g)-6, b1=laneX(NL,bot,g)+6;
@@ -1200,7 +1298,7 @@ function drawScene(t){
   cx.beginPath(); cx.moveTo(laneX(0,g.hit,g),g.hit); cx.lineTo(laneX(NL,g.hit,g),g.hit); cx.stroke(); cx.shadowBlur=0;
   // 판정선 표적 + 아래 악기
   const lw=(laneX(1,g.hit,g)-laneX(0,g.hit,g)), tnow=performance.now();
-  if(mode==='guitar') drawGuitar(g,lw,tnow); else if(mode==='tap') drawNeck(g,lw,tnow); else drawKit(g,lw,tnow);
+  if(mode==='guitar') drawGuitar(g,lw,tnow); else if(mode==='tap') drawNeck(g,lw,tnow); else if(mode==='dj') drawDJ(g,lw,tnow); else drawKit(g,lw,tnow);
   for(let i=0;i<NL;i++){
     const x=laneX(i,g.hit,g)+lw/2, r=Math.min(lw*.36,38), down=tnow-pressed[i]<110, c=LANES[i].color;
     cx.strokeStyle=c; cx.lineWidth=down?5:2.5; cx.shadowColor=c; cx.shadowBlur=down?22:6;
@@ -1240,7 +1338,7 @@ function drawScene(t){
         cx.beginPath(); cx.ellipse(xm,y-ry*.2,rx*.5,ry*.35,0,0,7); cx.fill();
       }
       if(acc){ cx.strokeStyle='#fff'; cx.lineWidth=2.5; cx.beginPath(); cx.ellipse(xm,y,rx+4,ry+3,0,0,7); cx.stroke(); }
-      if(mode==='guitar') arrow(xm,y,ry*1.5,f.includes('u'));
+      if(mode==='guitar'||(mode==='dj'&&LANES[n.lane].id.startsWith('scr'))) arrow(xm,y,ry*1.5,f.includes('u'));
       if(mode==='tap'){ const fr=(/r(\d+)/.exec(f)||[])[1]; if(fr!==undefined){ cx.fillStyle='#120d26'; cx.font=`900 ${Math.round(Math.max(12,ry*1.5))}px "Black Han Sans",sans-serif`; cx.textAlign='center'; cx.textBaseline='middle'; cx.fillText(fr,xm,y+1); cx.textBaseline='alphabetic'; } }
       cx.globalAlpha=1;
     }
@@ -1396,7 +1494,7 @@ cv.addEventListener('pointerdown', e=>{
   else for(let i=0;i<NL;i++){ if(e.clientX>=laneX(i,y,g) && e.clientX<laneX(i+1,y,g)){ lane=i; break; } }
   if(ptr.has(e.pointerId)) releaseLane(ptr.get(e.pointerId));
   ptr.set(e.pointerId,lane); const n=hitLane(lane);
-  if(mode==='guitar') sw.set(e.pointerId,{y:e.clientY, at:performance.now(), n});
+  if(mode==='guitar'||(mode==='dj'&&LANES[lane].id.startsWith('scr'))) sw.set(e.pointerId,{y:e.clientY, at:performance.now(), n});
 }, {passive:false});
 cv.addEventListener('pointermove', e=>{
   const s=sw.get(e.pointerId); if(!s) return;
@@ -1415,10 +1513,10 @@ addEventListener('keydown', e=>{
 });
 // 난이도 묶음: 곡마다 연주 패턴 단계(grade 1~15)로 나눔
 const GROUPS=[
-  {n:'입문', c:'#3fe0d0', lo:1, hi:3,  d:{drum:'느린 곡 · 킥과 스네어, 4분 하이햇', guitar:'코드를 길게 · 2분음표 스트럼', tap:'느리고 음이 적은 곡 · 개방현과 1~3프렛', piano:'느리고 음이 적은 곡 · 흰 건반 위주'}},
-  {n:'초급', c:'#f5e663', lo:4, hi:7,  d:{drum:'8비트 · 크래시 · 엇박 킥 · 첫 필인', guitar:'4분 스트럼 · 다운업 시작', tap:'음이 조금 많아지고 줄을 자주 옮겨요', piano:'음이 조금 많아지고 음역이 넓어져요'}},
-  {n:'중급', c:'#b98cff', lo:8, hi:11, d:{drum:'3박자 그루브 · 느린 16비트 · 오픈 하이햇', guitar:'8분 다운업 · 3박자 스트럼', tap:'8분음표가 많은 곡 · 넓은 음역', piano:'8분음표가 많은 곡 · 손 자리 옮기기'}},
-  {n:'고급', c:'#ff6b2c', lo:12, hi:15,d:{drum:'빠른 곡 · 디스코 · 질주 킥 · 16분', guitar:'엇박 · 16분 스트럼', tap:'빠른 곡 · 5프렛 넘는 자리', piano:'빠른 곡 · 검은 건반 · 두 옥타브'}}];
+  {n:'입문', c:'#3fe0d0', lo:1, hi:3,  d:{drum:'느린 곡 · 킥과 스네어, 4분 하이햇', guitar:'코드를 길게 · 2분음표 스트럼', dj:'스크래치 두 번 · 호른과 레이저', tap:'느리고 음이 적은 곡 · 개방현과 1~3프렛', piano:'느리고 음이 적은 곡 · 흰 건반 위주'}},
+  {n:'초급', c:'#f5e663', lo:4, hi:7,  d:{drum:'8비트 · 크래시 · 엇박 킥 · 첫 필인', guitar:'4분 스트럼 · 다운업 시작', dj:'다운 업 스크래치 · 화음마다 스탭', tap:'음이 조금 많아지고 줄을 자주 옮겨요', piano:'음이 조금 많아지고 음역이 넓어져요'}},
+  {n:'중급', c:'#b98cff', lo:8, hi:11, d:{drum:'3박자 그루브 · 느린 16비트 · 오픈 하이햇', guitar:'8분 다운업 · 3박자 스트럼', dj:'8분 스크래치 · 양손 번갈아', tap:'8분음표가 많은 곡 · 넓은 음역', piano:'8분음표가 많은 곡 · 손 자리 옮기기'}},
+  {n:'고급', c:'#ff6b2c', lo:12, hi:15,d:{drum:'빠른 곡 · 디스코 · 질주 킥 · 16분', guitar:'엇박 · 16분 스트럼', dj:'16분 스크래치 · 바쁜 루틴', tap:'빠른 곡 · 5프렛 넘는 자리', piano:'빠른 곡 · 검은 건반 · 두 옥타브'}}];
 const OLD60=["작은 별", "놀람 교향곡", "자크 형제", "노를 저어라", "메리의 어린 양", "나비야", "마이클 노를 저어라", "맥도날드 할아버지", "디스 올드 맨", "오라 리", "환희의 송가", "예수 사랑하심은", "소나무야", "생일 축하합니다", "양키 두들", "올드 랭 사인", "런던 다리", "클레멘타인", "첫 번째 노엘", "꿈속의 고향", "결혼 행진곡", "성자의 행진", "데크 더 홀", "팝 고즈 더 위즐", "백조의 호수", "기쁘다 구주 오셨네", "천사 찬송하기를", "영광 영광 할렐루야", "징글벨", "스와니 강", "오 수재너", "운명 교향곡", "캠프타운 경마", "라 쿠카라차", "교향곡 40번", "아침 기분", "고요한 밤 거룩한 밤", "브람스 자장가", "어메이징 그레이스", "인류 소망의 기쁨", "아리랑", "즐거운 크리스마스", "캐논", "봄", "피아노 소나타 16번", "하바네라", "아이네 클라이네 나흐트무지크", "그린슬리브스", "미뉴에트 G장조", "엘리제를 위하여", "아름답고 푸른 도나우", "엔터테이너", "캉캉", "토카타와 푸가", "작은 별 변주곡", "윌리엄 텔 서곡", "산왕의 궁전에서", "코로부시카", "왕벌의 비행", "터키 행진곡"];
 function grpOf(x){ if(set.mode==='piano'||set.mode==='tap') return x.pg??0; const g=x.grade||1; return GROUPS.findIndex(G=>g>=G.lo && g<=G.hi); }
 // 피아노 난이도: 1초에 치는 음 수, 음역, 검은 건반, 짧은 음으로 점수를 매겨 입문 25 · 초급 34 · 중급 23 · 고급 18곡으로 나눔
@@ -1436,7 +1534,7 @@ function renderGrp(){
     const t=document.createElement('span'); t.textContent=n; const s2=document.createElement('small'); s2.textContent=c+'곡'; b.append(t,s2); E.append(b);
   });
 }
-const MK={drum:'D',guitar:'G',piano:'P',tap:'T'};
+const MK={drum:'D',guitar:'G',piano:'P',tap:'T',dj:'J'};
 function curIdx(){ return set[(set.kind==='lesson'?'lesson':'song')+MK[set.mode]]|0; }
 function renderList(){
   const L=$('list'), items = set.kind==='lesson'? LESSONS[set.mode] : SONGS, cur=curIdx();
@@ -1477,7 +1575,7 @@ function renderSpeed(){
 }
 function openLesson(){
   const L=LESSONS[mode][curIdx()];
-  $('lLevel').textContent=`${{drum:'드럼',guitar:'기타',piano:'피아노',tap:'기타 멜로디'}[mode]} 기본기 레슨 ${curIdx()+1} / ${LESSONS[mode].length}`;
+  $('lLevel').textContent=`${{drum:'드럼',guitar:'기타',piano:'피아노',tap:'기타 멜로디',dj:'DJ'}[mode]} 기본기 레슨 ${curIdx()+1} / ${LESSONS[mode].length}`;
   $('lTitle').textContent=L.title; $('lText').textContent=L.text;
   { const ch=lessonChart(mode,curIdx()), r=BEST[mode+':L'+(curIdx()+1)], have=starsOf(r);
     set.speed = STEPS[Math.min(have,2)]; applySet(); save(); renderSpeed();
@@ -1498,7 +1596,7 @@ function openLesson(){
         const b=j*res, c=document.createElement('i');
         const hit=bar.find(([x,l])=>l===ln.id && Math.abs(x-b)<1e-6), hold=bar.find(([x,l,d])=>l===ln.id && d && b>x && b<x+d);
         if(hit){ c.className='on'; c.style.background=ln.color; c.style.boxShadow='0 0 10px '+ln.color; const f=hit[3]??(mode==='guitar'&&!hit[2]&&b%1===.5?'u':'');
-          c.textContent = mode==='piano'?(f.match(/f(\d)/)?.[1]||''):mode==='tap'?(f.match(/r(\d+)/)?.[1]??''):f.includes('o')?'○':f.includes('a')?'>':mode==='guitar'?(f.includes('u')?'↑':'↓'):''; if(f.includes('g')) c.style.opacity=.45; }
+          c.textContent = mode==='dj'?(ln.id.startsWith('scr')?(f.includes('u')?'↑':'↓'):f.includes('a')?'>':''):mode==='piano'?(f.match(/f(\d)/)?.[1]||''):mode==='tap'?(f.match(/r(\d+)/)?.[1]??''):f.includes('o')?'○':f.includes('a')?'>':mode==='guitar'?(f.includes('u')?'↑':'↓'):''; if(f.includes('g')) c.style.opacity=.45; }
         else if(hold){ c.className='hold'; c.style.background=ln.color; }
         g.append(c);
       }
@@ -1529,11 +1627,11 @@ function applySet(){
   $('offset').value=set.offset; $('offOut').textContent=(set.offset>0?'+':'')+set.offset+'ms';
   $('list').querySelectorAll('.card').forEach(c=>c.setAttribute('aria-current', +c.dataset.i===curIdx()));
   $('mel').setAttribute('aria-checked',set.melody); $('band').setAttribute('aria-checked',set.band); $('crowd').setAttribute('aria-checked',set.crowd); $('vib').setAttribute('aria-checked',set.vib);
-  for(const [id,m] of [['mDrum','drum'],['mGuitar','guitar'],['mPiano','piano']]) $(id).setAttribute('aria-selected',mode===m||(m==='guitar'&&mode==='tap'));
+  for(const [id,m] of [['mDrum','drum'],['mGuitar','guitar'],['mPiano','piano'],['mDj','dj']]) $(id).setAttribute('aria-selected',mode===m||(m==='guitar'&&mode==='tap'));
   $('gStyle').hidden = !(mode==='guitar'||mode==='tap'); $('gStrum').setAttribute('aria-pressed',mode==='guitar'); $('gTap').setAttribute('aria-pressed',mode==='tap');
   document.body.classList.toggle('piano',mode==='piano');
-  $('kitDrum').toggleAttribute('hidden',mode!=='drum'); $('kitGuitar').toggleAttribute('hidden',mode!=='guitar'&&mode!=='tap'); $('kitPiano').toggleAttribute('hidden',mode!=='piano');
-  $('sub').textContent=mode==='drum'?'떨어지는 노트를 판정선에서 쳐서 드럼 박자를 익혀요':mode==='piano'?'가로 화면 두 옥타브 건반으로 멜로디를 쳐요':mode==='tap'?'떨어지는 노트의 줄과 프렛을 보고 한 음씩 멜로디를 쳐요':'떨어지는 코드를 판정선에서 쳐서 스트럼 리듬을 익혀요';
+  $('kitDrum').toggleAttribute('hidden',mode!=='drum'); $('kitGuitar').toggleAttribute('hidden',mode!=='guitar'&&mode!=='tap'); $('kitPiano').toggleAttribute('hidden',mode!=='piano'); $('kitDj').toggleAttribute('hidden',mode!=='dj');
+  $('sub').textContent=mode==='drum'?'떨어지는 노트를 판정선에서 쳐서 드럼 박자를 익혀요':mode==='piano'?'가로 화면 두 옥타브 건반으로 멜로디를 쳐요':mode==='tap'?'떨어지는 노트의 줄과 프렛을 보고 한 음씩 멜로디를 쳐요':mode==='dj'?'두 턴테이블과 이펙트 패드로 곡에 맞춰 디제잉해요':'떨어지는 코드를 판정선에서 쳐서 스트럼 리듬을 익혀요';
   $('start').textContent=(chart.lesson?'레슨: ':'')+chart.title+' 시작'; $('help').textContent=MODES[mode].help;
   $('speed').value=set.speed;
   $('speedOut').textContent=`${set.speed}% · ${Math.round(chart.bpm*set.speed/100)} BPM`;
@@ -1545,6 +1643,7 @@ $('mDrum').addEventListener('click',()=>{set.mode='drum'; set.from=1; set.to=99;
 $('mGuitar').addEventListener('click',()=>{set.mode=set.gtap?'tap':'guitar'; set.from=1; set.to=99; applySet(); renderList(); save();});
 $('gStrum').addEventListener('click',()=>{set.gtap=false; set.mode='guitar'; set.from=1; set.to=99; applySet(); renderList(); save();});
 $('gTap').addEventListener('click',()=>{set.gtap=true; set.mode='tap'; set.from=1; set.to=99; applySet(); renderList(); save();});
+$('mDj').addEventListener('click',()=>{set.mode='dj'; set.from=1; set.to=99; applySet(); renderList(); save();});
 $('mPiano').addEventListener('click',()=>{set.mode='piano'; set.from=1; set.to=99; applySet(); renderList(); save();});
 $('tSongs').addEventListener('click',()=>{set.kind='song'; set.from=1; set.to=99; applySet(); renderList(); save();});
 $('tLessons').addEventListener('click',()=>{set.kind='lesson'; set.from=1; set.to=99; applySet(); renderList(); save();});
@@ -1563,9 +1662,9 @@ $('to').addEventListener('change',e=>{set.to=+e.target.value; if(set.from>set.to
 function loadSet(d){ if(d&&typeof d==='object'){ const old=d.v===undefined; for(const k in set) if(typeof d[k]===typeof set[k]) set[k]=d[k];
     if(old){ for(const k of ['songD','songG']){ const t=OLD15[d[k]|0], j=SONGS.findIndex(x=>x.title===t); set[k]=j<0?0:j; } set.v=3; }
     else if(d.v===2){ for(const k of ['songD','songG']){ const t=OLD60[d[k]|0], j=SONGS.findIndex(x=>x.title===t); set[k]=j<0?0:j; } set.v=3; }
-    for(const [k,tk] of [['songD','tD'],['songG','tG'],['songP','tP'],['songT','tT']]){ const j=set[tk]?SONGS.findIndex(x=>x.title===set[tk]):-1; if(j>=0) set[k]=j; }
+    for(const [k,tk] of [['songD','tD'],['songG','tG'],['songP','tP'],['songT','tT'],['songJ','tJ']]){ const j=set[tk]?SONGS.findIndex(x=>x.title===set[tk]):-1; if(j>=0) set[k]=j; }
     if(!(set.grp==='all' || GROUPS[+set.grp])) set.grp='all'; }
-  set.speed=Math.min(150,Math.max(50,set.speed)); for(const k of ['songD','songG','songP','songT']) set[k]=Math.min(SONGS.length-1,Math.max(0,set[k]|0)); set.lessonP=Math.min(LESSONS.piano.length-1,Math.max(0,set.lessonP|0)); set.lessonT=Math.min(LESSONS.tap.length-1,Math.max(0,set.lessonT|0)); if(!MODES[set.mode]) set.mode='drum'; set.lessonD=Math.min(LESSONS.drum.length-1,Math.max(0,set.lessonD|0)); set.lessonG=Math.min(LESSONS.guitar.length-1,Math.max(0,set.lessonG|0)); if(set.kind!=='lesson') set.kind='song'; set.offset=Math.min(200,Math.max(-200,set.offset)); applySet(); renderList(); }
+  set.speed=Math.min(150,Math.max(50,set.speed)); for(const k of ['songD','songG','songP','songT','songJ']) set[k]=Math.min(SONGS.length-1,Math.max(0,set[k]|0)); set.lessonP=Math.min(LESSONS.piano.length-1,Math.max(0,set.lessonP|0)); set.lessonT=Math.min(LESSONS.tap.length-1,Math.max(0,set.lessonT|0)); set.lessonJ=Math.min(LESSONS.dj.length-1,Math.max(0,set.lessonJ|0)); if(!MODES[set.mode]) set.mode='drum'; set.lessonD=Math.min(LESSONS.drum.length-1,Math.max(0,set.lessonD|0)); set.lessonG=Math.min(LESSONS.guitar.length-1,Math.max(0,set.lessonG|0)); if(set.kind!=='lesson') set.kind='song'; set.offset=Math.min(200,Math.max(-200,set.offset)); applySet(); renderList(); }
 try{ loadSet(JSON.parse(localStorage.getItem('groove-set')||'null')); }catch(_){ applySet(); renderList(); }
 window.claude?.hot?.snapshot?.(()=>({...set}));
 window.claude?.hot?.ready?.(d=>{ if(d && Object.keys(d).length) loadSet(d); });
